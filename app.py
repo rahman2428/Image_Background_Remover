@@ -425,11 +425,47 @@ def home():
 """
 
 # ---------------- BACKEND ----------------
+# @app.post("/remove-bg")
+# async def remove_bg(file: UploadFile = File(...)):
+#     image_bytes = await file.read()
+#     output_bytes = remove(image_bytes)
+#     return Response(content=output_bytes, media_type="image/png")
+
+
+import asyncio
+from fastapi import HTTPException
+
 @app.post("/remove-bg")
 async def remove_bg(file: UploadFile = File(...)):
+    if not file.content_type.startswith("image/"):
+        raise HTTPException(400, "Only image files allowed")
+
     image_bytes = await file.read()
-    output_bytes = remove(image_bytes)
-    return Response(content=output_bytes, media_type="image/png")
+
+    # 🔴 HARD LIMIT (very important)
+    if len(image_bytes) > 2_000_000:  # 2 MB
+        raise HTTPException(
+            413,
+            "Image too large. Please upload an image under 2MB."
+        )
+
+    try:
+        # 🔴 run rembg in background thread
+        output_bytes = await asyncio.to_thread(
+            remove,
+            image_bytes,
+            alpha_matting=False
+        )
+        return Response(content=output_bytes, media_type="image/png")
+
+    except Exception as e:
+        print("REMBG ERROR:", e)
+        raise HTTPException(500, "Error processing image")
+
+
+
+
+
 
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=8000)
