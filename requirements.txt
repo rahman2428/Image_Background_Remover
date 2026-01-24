@@ -1,0 +1,21 @@
+fastapi
+uvicorn
+python-multipart
+pillow
+rembg
+onnxruntime
+numpy
+
+
+
+# .venv\Scripts\activate
+
+ 
+# python -m uvicorn app:app --reload
+
+
+
+
+
+
+
