@@ -430,6 +430,5 @@ async def remove_bg(file: UploadFile = File(...)):
     image_bytes = await file.read()
     output_bytes = remove(image_bytes)
     return Response(content=output_bytes, media_type="image/png")
-
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=8000)
