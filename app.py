@@ -389,14 +389,9 @@ def home():
     <div class="footer-top">
         <div class="rating-box">
             <div class="rating-title">
-                <span class="ph-badge">P</span> PRODUCT HUNT
+                 Powered by TECHVIMAN
             </div>
-            <div class="stars">
-                ★ ★ ★ ★ ☆
-            </div>
-            <div class="rating-text">
-                (4.4) based on 155 reviews
-            </div>
+            
         </div>
     </div>
 
@@ -443,7 +438,7 @@ def home():
     </div>
 
     <div class="footer-bottom">
-        © 2026 <strong>TECHVIMAN AI</strong> · Powered by FastAPI & Rembg
+        © 2026 <strong>AI BG Remover & Editor</strong> · Powered by  TECHVIMAN
     </div>
 </footer>
 
@@ -643,13 +638,32 @@ def home():
                         }
                     } 
                     else if (currentBg.type === 'gradient') {
-                        const grd = ctx.createLinearGradient(0, 0, canvas.width, 0);
-                        if(currentBg.value.includes('#ff7e5f')) { grd.addColorStop(0, "#ff7e5f"); grd.addColorStop(1, "#feb47b"); }
-                        else if(currentBg.value.includes('#6a11cb')) { grd.addColorStop(0, "#6a11cb"); grd.addColorStop(1, "#2575fc"); }
-                        else if(currentBg.value.includes('#00c6ff')) { grd.addColorStop(0, "#00c6ff"); grd.addColorStop(1, "#0072ff"); }
-                        else {
-                            grd.addColorStop(0, "#cccccc"); grd.addColorStop(1, "#ffffff");
+                        // FIX: Dynamically extract colors from the string 
+                        // instead of hardcoding conditions for each button.
+                        
+                        // Extract hex codes (e.g., #ff0000)
+                        const colors = currentBg.value.match(/#[a-fA-F0-9]{6}/g) || ['#ffffff', '#000000'];
+                        
+                        let grd;
+
+                        if (currentBg.value.includes('radial')) {
+                             // Radial: Center outwards
+                             const cx = canvas.width / 2;
+                             const cy = canvas.height / 2;
+                             const radius = Math.max(canvas.width, canvas.height) / 2;
+                             
+                             // (x0, y0, r0, x1, y1, r1)
+                             grd = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+                        } else {
+                             // Linear: Left to Right
+                             grd = ctx.createLinearGradient(0, 0, canvas.width, 0);
                         }
+
+                        // Apply colors dynamically
+                        colors.forEach((color, index) => {
+                            grd.addColorStop(index / (colors.length - 1), color);
+                        });
+                        
                         ctx.fillStyle = grd;
                         ctx.fillRect(0,0, canvas.width, canvas.height);
                     }
