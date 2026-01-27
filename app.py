@@ -8,8 +8,8 @@ app = FastAPI()
 # ---------------- FRONTEND (Enhanced Features) ----------------
 @app.get("/", response_class=HTMLResponse)
 def home():
-    return """
- <!DOCTYPE html>
+    return   """
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -37,9 +37,8 @@ def home():
             radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
             radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
         display: flex;
+        flex-direction: column; 
         align-items: center;
-        justify-content: center;
-        padding: 20px; 
         color: var(--text);
     }
 
@@ -54,7 +53,11 @@ def home():
         border-radius: 24px;
         box-shadow: 0 20px 40px rgba(0,0,0,0.4);
         text-align: center;
-        margin: auto;
+        
+        /* Center the card vertically in available space */
+        margin: auto; 
+        margin-top: 60px; 
+        margin-bottom: 60px;
     }
 
     h1 { font-size: 26px; font-weight: 700; margin-bottom: 8px; }
@@ -73,7 +76,7 @@ def home():
     }
     .upload-area:hover { border-color: var(--primary); background: rgba(99, 102, 241, 0.1); }
     
-    /* --- FIX: UPDATED PREVIEW AREA --- */
+    /* PREVIEW AREA */
     .preview-container {
         margin-top: 20px;
         display: none;
@@ -81,11 +84,9 @@ def home():
         border-radius: 16px;
         overflow: hidden;
         border: 1px solid var(--border);
-        /* Checkerboard for transparency indication */
         background-image: linear-gradient(45deg, #ccc 25%, transparent 25%), linear-gradient(-45deg, #ccc 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #ccc 75%), linear-gradient(-45deg, transparent 75%, #ccc 75%);
         background-size: 20px 20px;
         background-color: #fff;
-        /* REMOVED fixed height: 400px */
         width: 100%;
     }
     
@@ -95,18 +96,17 @@ def home():
         width: 100%;
         height: 100%;
         z-index: 1;
-        background-size: cover; /* FIX: Ensure cover */
+        background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
         transition: all 0.3s ease;
     }
 
-    /* FIX: Image drives the height now */
     #previewImage {
         position: relative;
         width: 100%;
-        height: auto; /* Changed from 100% to auto */
-        display: block; /* Removes bottom space */
+        height: auto;
+        display: block;
         z-index: 2;
     }
 
@@ -218,6 +218,92 @@ def home():
         color: white;
         cursor: pointer;
     }
+
+    /* --- SAAS FOOTER STYLES --- */
+    .saas-footer {
+        width: 100%;
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid rgba(255,255,255,0.05);
+        padding: 60px 20px 30px;
+        margin-top: auto; /* Pushes footer to bottom */
+        color: #cbd5e1;
+    }
+
+    .footer-top {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 50px;
+    }
+
+    .rating-box {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 12px 24px;
+        border-radius: 50px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 15px;
+        font-size: 14px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+    
+    .rating-title { display: flex; align-items: center; gap: 8px; font-weight: 600; color: #fff; }
+    .ph-badge { 
+        background: #da552f; color: white; width: 20px; height: 20px; 
+        border-radius: 50%; display: flex; align-items: center; justify-content: center; 
+        font-weight: bold; font-size: 12px;
+    }
+    .stars { color: #fbbf24; letter-spacing: 2px; }
+    .rating-text { color: #94a3b8; font-size: 13px; }
+
+    .footer-links {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 40px;
+        margin-bottom: 60px;
+        text-align: left;
+    }
+
+    /* Center text on mobile */
+    @media (max-width: 600px) {
+        .footer-links { text-align: center; }
+    }
+
+    .footer-col h4 {
+        color: #fff;
+        font-size: 15px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 20px;
+        font-weight: 700;
+    }
+
+    .footer-col a {
+        display: block;
+        color: #94a3b8;
+        text-decoration: none;
+        margin-bottom: 12px;
+        font-size: 14px;
+        transition: all 0.2s;
+    }
+    .footer-col a:hover { 
+        color: var(--primary); 
+        transform: translateX(2px);
+    }
+
+    .footer-bottom {
+        text-align: center;
+        padding-top: 30px;
+        border-top: 1px solid rgba(255,255,255,0.05);
+        font-size: 13px;
+        color: #64748b;
+    }
+    .footer-bottom strong { color: #94a3b8; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -299,6 +385,69 @@ def home():
     </form>
 </div>
 
+  <footer class="saas-footer">
+    <div class="footer-top">
+        <div class="rating-box">
+            <div class="rating-title">
+                <span class="ph-badge">P</span> PRODUCT HUNT
+            </div>
+            <div class="stars">
+                ★ ★ ★ ★ ☆
+            </div>
+            <div class="rating-text">
+                (4.4) based on 155 reviews
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-links">
+        <div class="footer-col">
+            <h4>Learn more</h4>
+            <a href="#">All features</a>
+            <a href="#">Photographers</a>
+            <a href="#">Marketing</a>
+            <a href="#">Developers</a>
+            <a href="#">Ecommerce</a>
+            <a href="#">Media</a>
+            <a href="#">Enterprise</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>Tools & API</h4>
+            <a href="#">API Documentation</a>
+            <a href="#">Integrations</a>
+            <a href="#">Photoshop Extension</a>
+            <a href="#">Windows / Mac / Linux</a>
+            <a href="#">Android App</a>
+            <a href="#">Design Templates</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>Support</h4>
+            <a href="#">Help & FAQs</a>
+            <a href="#">Contact us</a>
+            <a href="#">Refunds</a>
+            <a href="#">Platform Status</a>
+            <a href="#">Resources</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>Company</h4>
+            <a href="#">Blog</a>
+            <a href="#">Affiliate Program</a>
+            <a href="#">Video Background Removal</a>
+            <a href="#">Careers</a>
+            <a href="#">About us</a>
+            <a href="#">Press & Partnerships</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 <strong>TECHVIMAN AI</strong> · Powered by FastAPI & Rembg
+    </div>
+</footer>
+
+
 <script>
     const fileInput = document.getElementById('fileInput');
     const bgInput = document.getElementById('bgInput');
@@ -338,13 +487,13 @@ def home():
             return;
         }
 
-        // Reset Styles
+        // Reset
         bgLayer.style.backgroundImage = 'none';
         bgLayer.style.backgroundColor = 'transparent';
         bgLayer.style.filter = 'none';
         bgLayer.style.transform = 'scale(1)'; 
         
-        // FIX: Always ensure background size is cover so it matches the image size
+        // Ensure cover for responsive fit
         bgLayer.style.backgroundSize = 'cover';
         bgLayer.style.backgroundPosition = 'center';
 
@@ -494,7 +643,6 @@ def home():
                         }
                     } 
                     else if (currentBg.type === 'gradient') {
-                        // Basic gradient approximation
                         const grd = ctx.createLinearGradient(0, 0, canvas.width, 0);
                         if(currentBg.value.includes('#ff7e5f')) { grd.addColorStop(0, "#ff7e5f"); grd.addColorStop(1, "#feb47b"); }
                         else if(currentBg.value.includes('#6a11cb')) { grd.addColorStop(0, "#6a11cb"); grd.addColorStop(1, "#2575fc"); }
@@ -515,11 +663,9 @@ def home():
                             ctx.filter = `blur(${currentBg.blur * 2}px)`; 
                         }
                         
-                        // DRAW IMAGE: 'COVER' logic for Canvas
-                        // Calculate aspect ratios
+                        // DRAW IMAGE: 'COVER' logic
                         const canvasRatio = canvas.width / canvas.height;
                         const bgRatio = bgImg.naturalWidth / bgImg.naturalHeight;
-                        
                         let renderW, renderH, offsetX, offsetY;
 
                         if (canvasRatio > bgRatio) {
