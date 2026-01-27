@@ -1,14 +1,15 @@
 from fastapi import FastAPI, UploadFile, File, Response
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.concurrency import run_in_threadpool
 from rembg import remove
 import uvicorn
 
 app = FastAPI()
 
-# ---------------- FRONTEND (Enhanced Features) ----------------
+# ---------------- FRONTEND ----------------
 @app.get("/", response_class=HTMLResponse)
 def home():
-    return   """
+    return """
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -53,8 +54,6 @@ def home():
         border-radius: 24px;
         box-shadow: 0 20px 40px rgba(0,0,0,0.4);
         text-align: center;
-        
-        /* Center the card vertically in available space */
         margin: auto; 
         margin-top: 60px; 
         margin-bottom: 60px;
@@ -76,7 +75,6 @@ def home():
     }
     .upload-area:hover { border-color: var(--primary); background: rgba(99, 102, 241, 0.1); }
     
-    /* PREVIEW AREA */
     .preview-container {
         margin-top: 20px;
         display: none;
@@ -148,7 +146,6 @@ def home():
     }
     .btn:disabled { opacity: 0.7; cursor: not-allowed; }
 
-    /* CONTROLS */
     .controls-container {
         display: none;
         margin-top: 20px;
@@ -219,7 +216,6 @@ def home():
         cursor: pointer;
     }
 
-    /* --- SAAS FOOTER STYLES --- */
     .saas-footer {
         width: 100%;
         background: rgba(15, 23, 42, 0.6);
@@ -227,16 +223,10 @@ def home():
         -webkit-backdrop-filter: blur(12px);
         border-top: 1px solid rgba(255,255,255,0.05);
         padding: 60px 20px 30px;
-        margin-top: auto; /* Pushes footer to bottom */
+        margin-top: auto; 
         color: #cbd5e1;
     }
-
-    .footer-top {
-        display: flex;
-        justify-content: center;
-        margin-bottom: 50px;
-    }
-
+    .footer-top { display: flex; justify-content: center; margin-bottom: 50px; }
     .rating-box {
         background: rgba(255, 255, 255, 0.03);
         border: 1px solid rgba(255, 255, 255, 0.1);
@@ -249,16 +239,7 @@ def home():
         font-size: 14px;
         box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
     }
-    
     .rating-title { display: flex; align-items: center; gap: 8px; font-weight: 600; color: #fff; }
-    .ph-badge { 
-        background: #da552f; color: white; width: 20px; height: 20px; 
-        border-radius: 50%; display: flex; align-items: center; justify-content: center; 
-        font-weight: bold; font-size: 12px;
-    }
-    .stars { color: #fbbf24; letter-spacing: 2px; }
-    .rating-text { color: #94a3b8; font-size: 13px; }
-
     .footer-links {
         max-width: 1100px;
         margin: 0 auto;
@@ -268,12 +249,7 @@ def home():
         margin-bottom: 60px;
         text-align: left;
     }
-
-    /* Center text on mobile */
-    @media (max-width: 600px) {
-        .footer-links { text-align: center; }
-    }
-
+    @media (max-width: 600px) { .footer-links { text-align: center; } }
     .footer-col h4 {
         color: #fff;
         font-size: 15px;
@@ -282,7 +258,6 @@ def home():
         margin-bottom: 20px;
         font-weight: 700;
     }
-
     .footer-col a {
         display: block;
         color: #94a3b8;
@@ -291,11 +266,7 @@ def home():
         font-size: 14px;
         transition: all 0.2s;
     }
-    .footer-col a:hover { 
-        color: var(--primary); 
-        transform: translateX(2px);
-    }
-
+    .footer-col a:hover { color: var(--primary); transform: translateX(2px); }
     .footer-bottom {
         text-align: center;
         padding-top: 30px;
@@ -369,9 +340,7 @@ def home():
                     <i class="fas fa-image"></i> Upload BG
                     <input type="file" id="bgInput" accept="image/*" hidden>
                 </label>
-                
                 <div style="width: 100%; height: 1px; background: var(--border); margin: 5px 0;"></div>
-                
                 <div class="blur-slider-container">
                     <span style="font-size: 12px; color: #ccc;">Blur Original:</span>
                     <input type="range" id="blurRange" min="0" max="20" value="0">
@@ -385,63 +354,39 @@ def home():
     </form>
 </div>
 
-  <footer class="saas-footer">
+<footer class="saas-footer">
     <div class="footer-top">
         <div class="rating-box">
-            <div class="rating-title">
-                 Powered by TECHVIMAN
-            </div>
-            
+            <div class="rating-title">Powered by TECHVIMAN</div>
         </div>
     </div>
-
     <div class="footer-links">
         <div class="footer-col">
             <h4>Learn more</h4>
             <a href="#">All features</a>
             <a href="#">Photographers</a>
             <a href="#">Marketing</a>
-            <a href="#">Developers</a>
-            <a href="#">Ecommerce</a>
-            <a href="#">Media</a>
-            <a href="#">Enterprise</a>
         </div>
-
         <div class="footer-col">
             <h4>Tools & API</h4>
             <a href="#">API Documentation</a>
             <a href="#">Integrations</a>
-            <a href="#">Photoshop Extension</a>
-            <a href="#">Windows / Mac / Linux</a>
-            <a href="#">Android App</a>
-            <a href="#">Design Templates</a>
         </div>
-
         <div class="footer-col">
             <h4>Support</h4>
             <a href="#">Help & FAQs</a>
             <a href="#">Contact us</a>
-            <a href="#">Refunds</a>
-            <a href="#">Platform Status</a>
-            <a href="#">Resources</a>
         </div>
-
         <div class="footer-col">
             <h4>Company</h4>
             <a href="#">Blog</a>
-            <a href="#">Affiliate Program</a>
-            <a href="#">Video Background Removal</a>
-            <a href="#">Careers</a>
             <a href="#">About us</a>
-            <a href="#">Press & Partnerships</a>
         </div>
     </div>
-
     <div class="footer-bottom">
-        © 2026 <strong>AI BG Remover & Editor</strong> · Powered by  TECHVIMAN
+        © 2026 <strong>AI BG Remover & Editor</strong> · Powered by TECHVIMAN
     </div>
 </footer>
-
 
 <script>
     const fileInput = document.getElementById('fileInput');
@@ -481,14 +426,10 @@ def home():
             bgLayer.style.backdropFilter = 'none';
             return;
         }
-
-        // Reset
         bgLayer.style.backgroundImage = 'none';
         bgLayer.style.backgroundColor = 'transparent';
         bgLayer.style.filter = 'none';
         bgLayer.style.transform = 'scale(1)'; 
-        
-        // Ensure cover for responsive fit
         bgLayer.style.backgroundSize = 'cover';
         bgLayer.style.backgroundPosition = 'center';
 
@@ -501,7 +442,6 @@ def home():
         else if (currentBg.type === 'image') {
             const imgUrl = currentBg.value === 'original' ? originalUrl : currentBg.value;
             bgLayer.style.backgroundImage = `url(${imgUrl})`;
-            
             if (currentBg.blur > 0) {
                 bgLayer.style.filter = `blur(${currentBg.blur}px)`;
                 bgLayer.style.transform = 'scale(1.1)'; 
@@ -509,7 +449,6 @@ def home():
         }
     };
 
-    // Listeners
     document.querySelectorAll('[data-type]').forEach(btn => {
         btn.addEventListener('click', (e) => {
             document.querySelectorAll('[data-type]').forEach(b => b.classList.remove('selected'));
@@ -604,6 +543,7 @@ def home():
 
         try {
             const response = await fetch('/remove-bg', { method: 'POST', body: formData });
+            
             if (response.ok) {
                 const blob = await response.blob();
                 processedUrl = URL.createObjectURL(blob);
@@ -638,32 +578,19 @@ def home():
                         }
                     } 
                     else if (currentBg.type === 'gradient') {
-                        // FIX: Dynamically extract colors from the string 
-                        // instead of hardcoding conditions for each button.
-                        
-                        // Extract hex codes (e.g., #ff0000)
                         const colors = currentBg.value.match(/#[a-fA-F0-9]{6}/g) || ['#ffffff', '#000000'];
-                        
                         let grd;
-
                         if (currentBg.value.includes('radial')) {
-                             // Radial: Center outwards
                              const cx = canvas.width / 2;
                              const cy = canvas.height / 2;
                              const radius = Math.max(canvas.width, canvas.height) / 2;
-                             
-                             // (x0, y0, r0, x1, y1, r1)
                              grd = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
                         } else {
-                             // Linear: Left to Right
                              grd = ctx.createLinearGradient(0, 0, canvas.width, 0);
                         }
-
-                        // Apply colors dynamically
                         colors.forEach((color, index) => {
                             grd.addColorStop(index / (colors.length - 1), color);
                         });
-                        
                         ctx.fillStyle = grd;
                         ctx.fillRect(0,0, canvas.width, canvas.height);
                     }
@@ -677,7 +604,6 @@ def home():
                             ctx.filter = `blur(${currentBg.blur * 2}px)`; 
                         }
                         
-                        // DRAW IMAGE: 'COVER' logic
                         const canvasRatio = canvas.width / canvas.height;
                         const bgRatio = bgImg.naturalWidth / bgImg.naturalHeight;
                         let renderW, renderH, offsetX, offsetY;
@@ -709,7 +635,13 @@ def home():
                 };
 
             } else {
-                alert("Error processing image.");
+                // FIXED ERROR HANDLING HERE
+                let errorMsg = "Error processing image.";
+                try {
+                    const errorData = await response.json();
+                    if (errorData.detail) errorMsg = errorData.detail;
+                } catch (e) {}
+                alert(errorMsg);
             }
         } catch (error) {
             console.error(error);
@@ -723,14 +655,30 @@ def home():
 
 </body>
 </html>
-"""
+    """
 
 # ---------------- BACKEND ----------------
 @app.post("/remove-bg")
 async def remove_bg(file: UploadFile = File(...)):
+    # 1. READ FILE
     image_bytes = await file.read()
-    output_bytes = remove(image_bytes)
-    return Response(content=output_bytes, media_type="image/png")
+
+    # 2. CHECK SIZE (20MB Limit)
+    # 20MB = 20 * 1024 * 1024 bytes = 20,971,520 bytes
+    MAX_SIZE = 20 * 1024 * 1024
+    if len(image_bytes) > MAX_SIZE:
+        return JSONResponse(
+            status_code=413, 
+            content={"detail": "File too large (Max 20MB)"}
+        )
+
+    # 3. PROCESS (Using threadpool to avoid blocking event loop)
+    # 'remove' is CPU blocking, so we run it in a threadpool
+    try:
+        output_bytes = await run_in_threadpool(remove, image_bytes)
+        return Response(content=output_bytes, media_type="image/png")
+    except Exception as e:
+        return JSONResponse(status_code=500, content={"detail": "Failed to remove background."})
 
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=8000)
