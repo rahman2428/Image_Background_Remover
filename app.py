@@ -26,6 +26,8 @@ def home():
         --border: rgba(255, 255, 255, 0.1);
         --text: #f8fafc;
         --bg-dark: #0f172a;
+        --error: #ef4444;
+        --success: #10b981;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
@@ -41,8 +43,60 @@ def home():
         flex-direction: column; 
         align-items: center;
         color: var(--text);
+        overflow-x: hidden;
     }
 
+    /* --- TOAST NOTIFICATION STYLES --- */
+    .toast-container {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        pointer-events: none; /* Let clicks pass through if empty */
+    }
+
+    .toast {
+        pointer-events: auto;
+        background: rgba(15, 23, 42, 0.9);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--primary);
+        padding: 16px 24px;
+        border-radius: 12px;
+        color: white;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        min-width: 320px;
+        max-width: 400px;
+        transform: translateX(150%);
+        transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+        opacity: 0;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .toast.show {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    .toast.error { border-left-color: var(--error); }
+    .toast.error i { color: var(--error); }
+    
+    .toast.success { border-left-color: var(--success); }
+    .toast.success i { color: var(--success); }
+
+    .toast-content { flex: 1; }
+    .toast-title { font-weight: 700; font-size: 15px; margin-bottom: 2px; display: block; }
+    .toast-msg { color: #94a3b8; font-size: 13px; }
+
+    /* --- CARD STYLES --- */
     .card {
         width: 100%;
         max-width: 550px;
@@ -279,6 +333,8 @@ def home():
 </head>
 <body>
 
+<div id="toast-container" class="toast-container"></div>
+
 <div class="card">
     <h1>TECHVIMAN BG Remover & Editor</h1>
     <p class="subtitle">Remove background & Add Custom/Blur/Gradient BG</p>
@@ -408,6 +464,40 @@ def home():
     let isShowingOriginal = false;
     let currentBg = { type: 'color', value: 'transparent', blur: 0 };
 
+    /* --- TOAST NOTIFICATION LOGIC --- */
+    function showToast(message, type = 'info') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        
+        let icon = 'fa-info-circle';
+        let title = 'Info';
+        
+        if (type === 'error') { icon = 'fa-exclamation-circle'; title = 'Error'; }
+        if (type === 'success') { icon = 'fa-check-circle'; title = 'Success'; }
+
+        toast.innerHTML = `
+            <i class="fas ${icon}" style="font-size: 24px;"></i>
+            <div class="toast-content">
+                <span class="toast-title">${title}</span>
+                <span class="toast-msg">${message}</span>
+            </div>
+        `;
+        
+        container.appendChild(toast);
+        
+        // Trigger animation
+        requestAnimationFrame(() => {
+            toast.classList.add('show');
+        });
+
+        // Remove after 3.5s
+        setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => toast.remove(), 400); 
+        }, 3500);
+    }
+
     window.switchTab = (tabName) => {
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
         document.querySelectorAll('.control-group').forEach(g => g.classList.remove('active'));
@@ -474,6 +564,7 @@ def home():
             currentBg.type = 'image';
             currentBg.value = customBgUrl;
             updateBackground();
+            showToast("Custom background loaded", "success");
         }
     });
 
@@ -518,6 +609,8 @@ def home():
             currentBg = { type: 'color', value: 'transparent', blur: 0 };
             customBgUrl = ''; 
             blurRange.value = 0;
+            
+            showToast("Image loaded successfully!", "success");
         }
     };
 
@@ -554,6 +647,8 @@ def home():
                 isShowingOriginal = false;
                 toggleBtn.textContent = "Show Original";
                 bgLayer.style.display = 'block';
+                
+                showToast("Background removed successfully!", "success");
 
                 submitBtn.innerHTML = '<i class="fas fa-download"></i> Download Image';
                 submitBtn.style.background = 'linear-gradient(135deg, #10b981, #059669)'; 
@@ -632,20 +727,23 @@ def home():
                     link.download = 'TECHVIMAN_BG_edited.png';
                     link.href = canvas.toDataURL('image/png');
                     link.click();
+                    
+                    showToast("Download started!", "success");
                 };
 
             } else {
-                // FIXED ERROR HANDLING HERE
                 let errorMsg = "Error processing image.";
                 try {
                     const errorData = await response.json();
                     if (errorData.detail) errorMsg = errorData.detail;
                 } catch (e) {}
-                alert(errorMsg);
+                
+                // REPLACED ALERT WITH TOAST
+                showToast(errorMsg, "error");
             }
         } catch (error) {
             console.error(error);
-            alert("Failed to connect to server.");
+            showToast("Failed to connect to server.", "error");
         } finally {
             loader.style.display = 'none';
             submitBtn.disabled = false;
@@ -664,7 +762,6 @@ async def remove_bg(file: UploadFile = File(...)):
     image_bytes = await file.read()
 
     # 2. CHECK SIZE (20MB Limit)
-    # 20MB = 20 * 1024 * 1024 bytes = 20,971,520 bytes
     MAX_SIZE = 20 * 1024 * 1024
     if len(image_bytes) > MAX_SIZE:
         return JSONResponse(
@@ -672,8 +769,7 @@ async def remove_bg(file: UploadFile = File(...)):
             content={"detail": "File too large (Max 20MB)"}
         )
 
-    # 3. PROCESS (Using threadpool to avoid blocking event loop)
-    # 'remove' is CPU blocking, so we run it in a threadpool
+    # 3. PROCESS
     try:
         output_bytes = await run_in_threadpool(remove, image_bytes)
         return Response(content=output_bytes, media_type="image/png")
