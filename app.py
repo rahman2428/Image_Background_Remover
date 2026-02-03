@@ -2,23 +2,22 @@ from fastapi import FastAPI, UploadFile, File, Form, Response
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.concurrency import run_in_threadpool
 from rembg import remove, new_session
-from PIL import Image
-import io
 import uvicorn
 
 app = FastAPI()
 
-# --- 1. MODEL LOADING ---
-# हम ONNX Runtime को CPU पर Fast चलाने के लिए Session Options सेट कर सकते हैं
+# --- 1. LOAD ALL 3 MODELS ---
+# हम तीनों मॉडल्स को तैयार रखेंगे ताकि यूजर स्विच कर सके
 sessions = {
-    "birefnet-general": new_session("birefnet-general"), 
-    "u2net": new_session("u2net"),                       
-    "isnet-general-use": new_session("isnet-general-use") 
+    "birefnet-general": new_session("birefnet-general"), # Best for Hair/Pro
+    "u2net": new_session("u2net"),                       # Best for Solid Objects
+    "isnet-general-use": new_session("isnet-general-use") # Best for Spokes/Edges
 }
 
 # ---------------- FRONTEND ----------------
 @app.get("/", response_class=HTMLResponse)
 def home():
+    # Make sure index.html is in the same folder
     with open("index.html", "r", encoding="utf-8") as f:
         return f.read()
 
@@ -26,43 +25,30 @@ def home():
 @app.post("/remove-bg")
 async def remove_bg(
     file: UploadFile = File(...), 
-    model_type: str = Form("birefnet-general")
+    model_type: str = Form("birefnet-general") # Default: BiRefNet
 ):
-    # 1. READ IMAGE AS PIL
-    # बाइट्स को सीधे पढ़ने के बजाय PIL इमेज बनाते हैं ताकि साइज़ कण्ट्रोल कर सकें
     image_bytes = await file.read()
-    img = Image.open(io.BytesIO(image_bytes))
 
-    # --- 🚀 SPEED OPTIMIZATION: SMART RESIZING ---
-    # अगर इमेज बहुत बड़ी (जैसे 2000px से ज्यादा) है, तो उसे थोड़ा छोटा करें।
-    # इससे क्वालिटी सेम रहती है लेकिन स्पीड 3x-4x बढ़ जाती है।
-    max_size = 1500  # 1500px काफी HD होता है
-    
-    if img.width > max_size or img.height > max_size:
-        img.thumbnail((max_size, max_size))
-
-    # 2. SELECT MODEL
+    # 1. SELECT MODEL
     session = sessions.get(model_type, sessions["birefnet-general"])
 
-    # 3. PROCESS
+    # 2. PROCESS IMAGE
     try:
-        # हम PIL इमेज को सीधे remove फंक्शन में भेज सकते हैं
-        output_img = await run_in_threadpool(
+        # NOTE: BiRefNet और ISNet के लिए 'alpha_matting=False' ही बेहतर है 
+        # क्योंकि वे खुद Transparency calculate करते हैं।
+        # 'alpha_matting=True' बालों को खराब कर सकता है।
+        
+        output_bytes = await run_in_threadpool(
             remove,
-            img,  # Resized PIL image भेज रहे हैं
+            image_bytes,
             session=session,
-            alpha_matting=False
+            alpha_matting=False 
         )
-
-        # 4. CONVERT BACK TO BYTES
-        buf = io.BytesIO()
-        output_img.save(buf, format="PNG")
-        return Response(content=buf.getvalue(), media_type="image/png")
+        return Response(content=output_bytes, media_type="image/png")
         
     except Exception as e:
         print(f"Error: {e}") 
         return JSONResponse(status_code=500, content={"detail": str(e)})
 
 if __name__ == "__main__":
-    # वर्कर्स को 1 रखें अगर आप लोकल कंप्यूटर पर हैं। सर्वर पर आप इसे बढ़ा सकते हैं।
     uvicorn.run(app, host="0.0.0.0", port=8000)

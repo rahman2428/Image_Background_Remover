@@ -178,7 +178,7 @@
 
 
 
-
+     
  
 
 
@@ -576,21 +576,126 @@
         cursor: pointer;
       }
 
-      .saas-footer {
-        width: 100%;
-        background: rgba(15, 23, 42, 0.6);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border-top: 1px solid rgba(255, 255, 255, 0.05);
-        padding: 60px 20px 30px;
-        margin-top: auto;
-        color: #cbd5e1;
-      }
-      .footer-top {
-        display: flex;
-        justify-content: center;
-        margin-bottom: 50px;
-      }
+
+
+
+
+
+ 
+      /* --- ENHANCED PROFESSIONAL FOOTER --- */
+.saas-footer {
+  width: 100%;
+  background: rgba(15, 23, 42, 0.8); /* Slightly darker for contrast */
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 80px 5% 40px;
+  margin-top: 100px; /* Space from the main card */
+  color: #94a3b8;
+}
+
+.footer-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.5fr repeat(4, 1fr);
+  gap: 40px;
+  margin-bottom: 60px;
+}
+
+.footer-brand h2 {
+  color: white;
+  font-size: 24px;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-brand p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.social-links {
+  display: flex;
+  gap: 15px;
+}
+
+.social-links a {
+  width: 36px;
+  height: 36px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  transition: 0.3s;
+  text-decoration: none;
+}
+
+.social-links a:hover {
+  background: var(--primary);
+  transform: translateY(-3px);
+}
+
+.footer-col h4 {
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 25px;
+}
+
+.footer-col a {
+  display: block;
+  color: #94a3b8;
+  text-decoration: none;
+  margin-bottom: 12px;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.footer-col a:hover {
+  color: var(--primary);
+  padding-left: 5px;
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.footer-bottom strong { color: white; }
+
+/* Responsive Grid */
+@media (max-width: 992px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .footer-brand { grid-column: span 2; margin-bottom: 20px; }
+}
+
+@media (max-width: 600px) {
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-brand { grid-column: span 1; }
+  .footer-bottom { flex-direction: column; gap: 15px; text-align: center; }
+}
+
+
+
+
+
+
       .rating-box {
         background: rgba(255, 255, 255, 0.03);
         border: 1px solid rgba(255, 255, 255, 0.1);
@@ -698,7 +803,7 @@
 
     <div class="card">
       <h1>TECHVIMAN BG Remover & Editor</h1>
-      <p class="subtitle">Remove background & Add Custom/Blur/Gradient BG</p>
+      <p class="subtitle">Remove background & Add Custom Color/Blur/Gradient BG</p>
 
       <form id="uploadForm">
         <label class="upload-area" id="dropZone">
@@ -920,39 +1025,76 @@
       </form>
     </div>
 
-    <footer class="saas-footer">
-      <div class="footer-top">
-        <div class="rating-box">
-          <div class="rating-title">Powered by TECHVIMAN</div>
-        </div>
+
+
+
+
+
+
+
+
+     <footer class="saas-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h2><i class="fas fa-wand-magic-sparkles" style="color:var(--primary)"></i> TECHVIMAN</h2>
+      <p>World-class AI background removal and photo editing tools for photographers, designers, and developers.</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-github"></i></a>
       </div>
-      <div class="footer-links">
-        <div class="footer-col">
-          <h4>Learn more</h4>
-          <a href="#">All features</a>
-          <a href="#">Photographers</a>
-          <a href="#">Marketing</a>
-        </div>
-        <div class="footer-col">
-          <h4>Tools & API</h4>
-          <a href="#">API Documentation</a>
-          <a href="#">Integrations</a>
-        </div>
-        <div class="footer-col">
-          <h4>Support</h4>
-          <a href="#">Help & FAQs</a>
-          <a href="#">Contact us</a>
-        </div>
-        <div class="footer-col">
-          <h4>Company</h4>
-          <a href="#">Blog</a>
-          <a href="#">About us</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        © 2026 <strong>AI BG Remover & Editor</strong> · Powered by TECHVIMAN
-      </div>
-    </footer>
+    </div>
+
+    <div class="footer-col">
+      <h4>Learn more</h4>
+      <a href="#">All features</a>
+      <a href="#">Photographers</a>
+      <a href="#">Marketing</a>
+      <a href="#">Developers</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Tools & API</h4>
+      <a href="#">API Documentation</a>
+      <a href="#">Cloud Integration</a>
+      <a href="#">JS Library</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">Help Center</a>
+      <a href="#">FAQs</a>
+      <a href="#">Contact Us</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About Us</a>
+      <a href="#">Blog</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div>
+      © 2026 <strong>AI BG Remover</strong> · Powered by <strong>TECHVIMAN</strong>
+    </div>
+    <div style="display:flex; gap:20px;">
+      <a href="#" class="nav-link">Privacy</a>
+      <a href="#" class="nav-link">Terms</a>
+      <a href="#" class="nav-link">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+
+
+
+
+
+
 
     <script>
       const fileInput = document.getElementById("fileInput");
