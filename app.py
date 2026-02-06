@@ -1,68 +1,113 @@
-from fastapi import FastAPI, UploadFile, File, Form, Response
+from fastapi import FastAPI, UploadFile, File, Form, Response, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.concurrency import run_in_threadpool
+from fastapi.templating import Jinja2Templates
+from fastapi.staticfiles import StaticFiles
 from rembg import remove, new_session
-from PIL import Image
-import io
 import uvicorn
 
 app = FastAPI()
 
-# --- 1. MODEL LOADING ---
-# हम ONNX Runtime को CPU पर Fast चलाने के लिए Session Options सेट कर सकते हैं
+# --- 1. MOUNT STATIC FILES ---
+# यह आपकी CSS, Images और JS फाइलों को लोड करने के लिए जरूरी है
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
+# --- 2. LOAD MODELS ---
 sessions = {
-    "birefnet-general": new_session("birefnet-general"), 
-    "u2net": new_session("u2net"),                       
-    "isnet-general-use": new_session("isnet-general-use") 
+    "birefnet-general": new_session("birefnet-general"),
+    "u2net": new_session("u2net"),
+    "isnet-general-use": new_session("isnet-general-use")
 }
 
-# ---------------- FRONTEND ----------------
-@app.get("/", response_class=HTMLResponse)
-def home():
-    with open("index.html", "r", encoding="utf-8") as f:
-        return f.read()
+templates = Jinja2Templates(directory="templates")
 
-# ---------------- BACKEND ----------------
+# ---------------- FRONTEND ROUTES ----------------
+
+@app.get("/", response_class=HTMLResponse)
+async def home(request: Request):
+    return templates.TemplateResponse("index.html", {"request": request})
+
+@app.get("/about", response_class=HTMLResponse)
+async def about(request: Request):
+    return templates.TemplateResponse("about.html", {"request": request})
+
+@app.get("/privacy", response_class=HTMLResponse)
+async def privacy(request: Request):
+    return templates.TemplateResponse("PrivacyPolicy.html", {"request": request})
+
+@app.get("/help", response_class=HTMLResponse)
+async def help(request: Request):
+    return templates.TemplateResponse("HelpCenter.html", {"request": request})
+
+@app.get("/faq", response_class=HTMLResponse)
+async def faq(request: Request):
+    return templates.TemplateResponse("FAQs.html", {"request": request})
+
+@app.get("/contact", response_class=HTMLResponse)
+async def contact(request: Request):
+    return templates.TemplateResponse("ContactUs.html", {"request": request})
+
+@app.get("/blog", response_class=HTMLResponse)
+async def blog(request: Request):
+    return templates.TemplateResponse("Blog.html", {"request": request})
+
+@app.get("/terms", response_class=HTMLResponse)
+async def terms(request: Request):
+    return templates.TemplateResponse("TermsofUse.html", {"request": request})
+
+@app.get("/api-docs", response_class=HTMLResponse)
+async def api_docs(request: Request):
+    return templates.TemplateResponse("APIDocumentation.html", {"request": request})
+
+@app.get("/cloud-integration", response_class=HTMLResponse)
+async def cloud_integration(request: Request):
+    return templates.TemplateResponse("CloudIntegration.html", {"request": request})
+
+@app.get("/all-features", response_class=HTMLResponse)
+async def all_features(request: Request):
+    return templates.TemplateResponse("AllFeatures.html", {"request": request})
+
+@app.get("/developer-resources", response_class=HTMLResponse)
+async def developer_resources(request: Request):
+    return templates.TemplateResponse("Developers.html", {"request": request})
+
+@app.get("/how-to-use", response_class=HTMLResponse)
+async def how_to_use(request: Request):
+    return templates.TemplateResponse("HowToUse.html", {"request": request})
+
+@app.get("/photographers", response_class=HTMLResponse)
+async def photographers(request: Request):
+    return templates.TemplateResponse("Photographers.html", {"request": request})
+
+@app.get("/cookies", response_class=HTMLResponse)
+async def cookies(request: Request):
+    return templates.TemplateResponse("Cookies.html", {"request": request})
+
+
+
+
+# ---------------- BACKEND PROCESSING ----------------
+
 @app.post("/remove-bg")
 async def remove_bg(
     file: UploadFile = File(...), 
     model_type: str = Form("birefnet-general")
 ):
-    # 1. READ IMAGE AS PIL
-    # बाइट्स को सीधे पढ़ने के बजाय PIL इमेज बनाते हैं ताकि साइज़ कण्ट्रोल कर सकें
     image_bytes = await file.read()
-    img = Image.open(io.BytesIO(image_bytes))
-
-    # --- 🚀 SPEED OPTIMIZATION: SMART RESIZING ---
-    # अगर इमेज बहुत बड़ी (जैसे 2000px से ज्यादा) है, तो उसे थोड़ा छोटा करें।
-    # इससे क्वालिटी सेम रहती है लेकिन स्पीड 3x-4x बढ़ जाती है।
-    max_size = 1500  # 1500px काफी HD होता है
-    
-    if img.width > max_size or img.height > max_size:
-        img.thumbnail((max_size, max_size))
-
-    # 2. SELECT MODEL
     session = sessions.get(model_type, sessions["birefnet-general"])
 
-    # 3. PROCESS
     try:
-        # हम PIL इमेज को सीधे remove फंक्शन में भेज सकते हैं
-        output_img = await run_in_threadpool(
+        output_bytes = await run_in_threadpool(
             remove,
-            img,  # Resized PIL image भेज रहे हैं
+            image_bytes,
             session=session,
-            alpha_matting=False
+            alpha_matting=False 
         )
-
-        # 4. CONVERT BACK TO BYTES
-        buf = io.BytesIO()
-        output_img.save(buf, format="PNG")
-        return Response(content=buf.getvalue(), media_type="image/png")
+        return Response(content=output_bytes, media_type="image/png")
         
     except Exception as e:
         print(f"Error: {e}") 
         return JSONResponse(status_code=500, content={"detail": str(e)})
 
 if __name__ == "__main__":
-    # वर्कर्स को 1 रखें अगर आप लोकल कंप्यूटर पर हैं। सर्वर पर आप इसे बढ़ा सकते हैं।
     uvicorn.run(app, host="0.0.0.0", port=8000)

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequently Asked Questions | TECHVIMAN AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #020617;
+            --surface: #0f172a;
+            --accent: #38bdf8;
+            --text-main: #f1f5f9;
+            --text-dim: #94a3b8;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container { max-width: 800px; margin: 0 auto; padding: 100px 24px; }
+
+        .faq-header { text-align: center; margin-bottom: 60px; }
+        .faq-header h1 { font-size: 3rem; font-weight: 800; margin-bottom: 10px; }
+        .faq-header span { color: var(--accent); }
+
+        /* Accordion Style */
+        .faq-container { display: flex; flex-direction: column; gap: 15px; }
+        
+        .faq-item {
+            background: var(--surface);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: 0.3s ease;
+        }
+
+        .faq-item:hover { border-color: var(--accent); }
+
+        .faq-trigger {
+            padding: 25px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .faq-content {
+            padding: 0 25px 25px;
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .highlight { color: var(--accent); font-weight: 600; }
+
+        .cta-footer {
+            margin-top: 80px;
+            text-align: center;
+            padding: 40px;
+            border-radius: 24px;
+            background: rgba(56, 189, 248, 0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="faq-header">
+            <h1>Common <span>Questions</span></h1>
+            <p>Everything you need to know about TECHVIMAN's AI technology.</p>
+        </header>
+
+        <div class="faq-container">
+            <div class="faq-item">
+                <button class="faq-trigger">Is TECHVIMAN really free for HD downloads? <i class="fas fa-chevron-down"></i></button>
+                <div class="faq-content">
+                    Yes, absolutely. We believe that high-quality AI tools should be accessible to everyone. Unlike other platforms that charge for high-resolution exports, <span class="highlight">TECHVIMAN</span> allows you to download your processed images in their original HD quality for free.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-trigger">How accurate is the background removal? <i class="fas fa-chevron-down"></i></button>
+                <div class="faq-content">
+                    Our AI model is engineered for high precision. It is specifically trained to handle complex edges such as hair, fur, and transparent objects better than many paid alternatives.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-trigger">What happens to my images after I upload them? <i class="fas fa-chevron-down"></i></button>
+                <div class="faq-content">
+                    Your privacy is our priority. We use an <span class="highlight">Instant Purge</span> system—all uploaded images are processed in temporary memory and are permanently deleted immediately after you download the result. We do not store or use your photos to train our models.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-trigger">Do you offer an API for developers? <i class="fas fa-chevron-down"></i></button>
+                <div class="faq-content">
+                    As a tech-driven company, we are working on a public API documentation. Currently, we focus on providing the best web-based experience, but developer integration features are in our roadmap.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-trigger">Is there a limit on how many images I can process? <i class="fas fa-chevron-down"></i></button>
+                <div class="faq-content">
+                    There are no fixed daily limits for human users. You can process as many images as you need. However, we do have bot protection in place to ensure server stability for everyone.
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-footer">
+            <h3>Didn't find what you were looking for?</h3>
+            <p>Reach out to the TECHVIMAN engineering team directly.</p>
+            <a href="/contact" style="color: var(--accent); text-decoration: none; font-weight: 800;">CONTACT SUPPORT &rarr;</a>
+        </div>
+    </div>
+
+</body>
+</html>

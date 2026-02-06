@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Center | TECHVIMAN Support</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #020617;
+            --surface: #0f172a;
+            --accent: #38bdf8;
+            --text-main: #f1f5f9;
+            --text-dim: #94a3b8;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 80px 24px; }
+
+        /* Search Section */
+        .help-hero { text-align: center; margin-bottom: 80px; }
+        .help-hero h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 20px; }
+        .search-bar {
+            background: var(--surface);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 15px 25px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .search-bar input {
+            background: transparent;
+            border: none;
+            color: white;
+            width: 100%;
+            margin-left: 15px;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        /* Support Categories */
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 80px;
+        }
+        .support-card {
+            background: var(--surface);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+            transition: 0.3s;
+        }
+        .support-card:hover { border-color: var(--accent); transform: translateY(-5px); }
+        .support-card i { font-size: 2.5rem; color: var(--accent); margin-bottom: 20px; }
+
+        /* FAQs */
+        .faq-section h2 { font-size: 2rem; margin-bottom: 40px; text-align: center; }
+        .faq-item {
+            background: rgba(255,255,255,0.02);
+            margin-bottom: 15px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .faq-question {
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+        .faq-answer {
+            padding: 0 25px 20px;
+            color: var(--text-dim);
+            font-size: 0.95rem;
+        }
+
+        /* Contact CTA */
+        .contact-box {
+            text-align: center;
+            background: linear-gradient(145deg, #0f172a, #020617);
+            padding: 60px;
+            border-radius: 30px;
+            margin-top: 80px;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+        .btn-contact {
+            background: var(--accent);
+            color: #000;
+            padding: 12px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            display: inline-block;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="help-hero">
+            <h1>How can we help you?</h1>
+            <div class="search-bar">
+                <i class="fas fa-search" style="color: var(--text-dim);"></i>
+                <input type="text" placeholder="Search for articles, guides, or FAQs...">
+            </div>
+        </header>
+
+        <div class="support-grid">
+            <div class="support-card">
+                <i class="fas fa-rocket"></i>
+                <h3>Getting Started</h3>
+                <p style="color: var(--text-dim);">New to TECHVIMAN? Learn how to use our AI tools in seconds.</p>
+            </div>
+            <div class="support-card">
+                <i class="fas fa-file-export"></i>
+                <h3>Downloads & Quality</h3>
+                <p style="color: var(--text-dim);">Issues with HD downloads or image resolution? Find solutions here.</p>
+            </div>
+            <div class="support-card">
+                <i class="fas fa-code"></i>
+                <h3>API & Developers</h3>
+                <p style="color: var(--text-dim);">Documentation for B-Tech students and developers using our API.</p>
+            </div>
+        </div>
+
+        <section class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">Is the HD download really free? <i class="fas fa-plus"></i></div>
+                <div class="faq-answer">Yes, 100%. Unlike other platforms, TECHVIMAN offers full original resolution downloads at no cost.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Why did my image background not remove properly? <i class="fas fa-plus"></i></div>
+                <div class="faq-answer">While our AI uses surgical precision, very low-contrast images or extremely busy backgrounds can be tricky. Try uploading a higher-contrast photo for best results.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Are my photos safe on your servers? <i class="fas fa-plus"></i></div>
+                <div class="faq-answer">Absolutely. We purge all uploaded images instantly after processing. We do not store or sell your data.</div>
+            </div>
+        </section>
+
+        <div class="contact-box">
+            <h2>Still need help?</h2>
+            <p style="color: var(--text-dim);">If you couldn't find an answer, our technical team is ready to assist you.</p>
+            <a href="/contact" class="btn-contact">Contact Support</a>
+        </div>
+    </div>
+
+</body>
+</html>

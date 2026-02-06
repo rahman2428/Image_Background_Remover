@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Use | TECHVIMAN Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #020617;
+            --surface: #0f172a;
+            --accent: #38bdf8;
+            --text-main: #f1f5f9;
+            --text-dim: #94a3b8;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 100px 24px; }
+
+        .guide-header { text-align: center; margin-bottom: 80px; }
+        .guide-header h1 { font-size: 3rem; font-weight: 800; }
+        .guide-header span { color: var(--accent); }
+
+        /* Step-by-Step Layout */
+        .steps-container {
+            display: grid;
+            gap: 60px;
+            position: relative;
+        }
+
+        .step-row {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            background: var(--surface);
+            padding: 40px;
+            border-radius: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.3s;
+        }
+
+        .step-row:hover { border-color: var(--accent); transform: scale(1.02); }
+
+        .step-number {
+            font-size: 5rem;
+            font-weight: 800;
+            color: rgba(56, 189, 248, 0.1);
+            line-height: 1;
+        }
+
+        .step-info h2 { font-size: 1.8rem; margin-bottom: 15px; color: var(--accent); }
+        .step-info p { color: var(--text-dim); font-size: 1.1rem; }
+
+        .step-icon {
+            font-size: 3.5rem;
+            color: var(--accent);
+            min-width: 100px;
+            text-align: center;
+        }
+
+        /* Pro Tips Section */
+        .pro-tips {
+            margin-top: 100px;
+            background: linear-gradient(145deg, #0f172a, #020617);
+            padding: 50px;
+            border-radius: 30px;
+            border: 1px solid var(--accent);
+        }
+        .pro-tips h2 { margin-top: 0; }
+        .tip-list { list-style: none; padding: 0; }
+        .tip-list li { margin-bottom: 15px; display: flex; gap: 15px; align-items: center; }
+        .tip-list i { color: var(--accent); }
+
+        @media (max-width: 768px) {
+            .step-row { flex-direction: column; text-align: center; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="guide-header">
+            <h1>Mastering <span>TECHVIMAN</span></h1>
+            <p style="color: var(--text-dim);">Professional background removal in three surgical steps.</p>
+        </header>
+
+        <div class="steps-container">
+            <div class="step-row">
+                <div class="step-number">01</div>
+                <div class="step-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                <div class="step-info">
+                    <h2>Upload Your Image</h2>
+                    <p>Click on the upload button or drag and drop your photo. We support JPG, PNG, and WebP formats up to 10MB for <strong>Ultra HD</strong> processing.</p>
+                </div>
+            </div>
+
+            <div class="step-row">
+                <div class="step-number">02</div>
+                <div class="step-icon"><i class="fas fa-magic"></i></div>
+                <div class="step-info">
+                    <h2>AI Surgical Processing</h2>
+                    <p>Our neural engine automatically detects the subject and removes the background with surgical precision in under 5 seconds. No manual masking required.</p>
+                </div>
+            </div>
+
+            <div class="step-row">
+                <div class="step-number">03</div>
+                <div class="step-icon"><i class="fas fa-download"></i></div>
+                <div class="step-info">
+                    <h2>Download in High-Res</h2>
+                    <p>Preview your result and download the transparent PNG in <strong>full original resolution</strong>. Always free, no credits, no watermarks.</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="pro-tips">
+            <h2><i class="fas fa-lightbulb"></i> Pro Tips for Best Results</h2>
+            <ul class="tip-list">
+                <li><i class="fas fa-check-circle"></i> Use high-contrast images where the subject is clearly separated from the background.</li>
+                <li><i class="fas fa-check-circle"></i> Ensure good lighting on the subject to help the AI identify fine details like hair and fur.</li>
+                <li><i class="fas fa-check-circle"></i> Our tool is optimized for 4K exports—upload high-resolution originals for maximum quality.</li>
+            </ul>
+        </section>
+
+        <div style="text-align: center; margin-top: 60px;">
+            <a href="/" style="background: var(--accent); color: #000; padding: 18px 45px; border-radius: 100px; text-decoration: none; font-weight: 800; font-size: 1.1rem; display: inline-block;">START REMOVING NOW</a>
+        </div>
+    </div>
+
+</body>
+</html>
