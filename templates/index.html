@@ -34,7 +34,7 @@
         background: var(--bg-dark);
         background-image:
           radial-gradient(at 0% 0%, hsla(253, 16%, 7%, 1) 0, transparent 50%),
-          radial-gradient(at 50% 0%, hsla(225, 39%, 30%, 1) 0, transparent 50%),
+          radial-gradient(at 40% 0%, hsla(225, 39%, 30%, 1) 0, transparent 50%),
           radial-gradient(at 100% 0%, hsla(339, 49%, 30%, 1) 0, transparent 50%);
         display: flex;
         flex-direction: column;
@@ -779,8 +779,8 @@
   <div class="nav-menu">
     <a href="#" class="nav-link">Home</a>
     <a href="#" class="nav-link">AI Tools</a>
-    <a href="#" class="nav-link">About developer</a>
-    <a href="#" class="nav-link">How to use</a>
+    <!-- <a href="#" class="nav-link">About developer</a> -->
+    <a href="{{ url_for('how_to_use') }}" class="nav-link">How to use</a>
     <button href="#" class="nav-cta">TECHVIMAN</button>
   </div>
 
@@ -795,8 +795,10 @@
   </div>
   <a href="#" class="nav-link" style="font-size: 18px;">Home</a>
   <a href="#" class="nav-link" style="font-size: 18px;">AI Tools</a>
-  <a href="#" class="nav-link" style="font-size: 18px;">About developer</a>
-  <a href="#" class="nav-link" style="font-size: 18px;">How to use</a>
+  <!-- <a href="#" class="nav-link" style="font-size: 18px;">About developer</a> -->
+  <a href="{{ url_for('how_to_use') }}" class="nav-link" style="font-size: 18px;">How to use</a>
+
+
   <button href="#" class="nav-cta" style="margin-top: 20px;">TECHVIMAN</button>
 </div>
 
@@ -1039,41 +1041,51 @@
       <h2><i class="fas fa-wand-magic-sparkles" style="color:var(--primary)"></i> TECHVIMAN</h2>
       <p>World-class AI background removal and photo editing tools for photographers, designers, and developers.</p>
       <div class="social-links">
-        <a href="#"><i class="fab fa-twitter"></i></a>
-        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="https://youtube.com/@techviman_official?si=wC-KZ8dfK9tnfnsp" target="_blank" rel="noopener noreferrer">
+  <i class="fab fa-youtube"></i>
+</a>
+
+        <a href="https://www.instagram.com/techviman_official?igsh=Z3BzcW1iaHc3N3U0" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
         <a href="#"><i class="fab fa-linkedin-in"></i></a>
-        <a href="#"><i class="fab fa-github"></i></a>
+        <a href="https://www.facebook.com/share/1AVmcbBhnq/" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-telegram"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
       </div>
     </div>
 
     <div class="footer-col">
       <h4>Learn more</h4>
-      <a href="#">All features</a>
-      <a href="#">Photographers</a>
-      <a href="#">Marketing</a>
-      <a href="#">Developers</a>
+      <a href="{{ url_for('how_to_use') }}">How to use</a>
+      <a href="{{ url_for('all_features') }}">All features</a>
+      <a href="{{ url_for('photographers') }}">Photographers</a>
+      
+      <a href="{{ url_for('developer_resources') }}">Developers</a>
     </div>
 
     <div class="footer-col">
       <h4>Tools & API</h4>
-      <a href="#">API Documentation</a>
-      <a href="#">Cloud Integration</a>
-      <a href="#">JS Library</a>
+      <a href="{{ url_for('api_docs') }}">API Documentation</a>   
+      <a href="{{ url_for('cloud_integration') }}">Cloud Integration</a>
+      
     </div>
 
     <div class="footer-col">
       <h4>Support</h4>
-      <a href="#">Help Center</a>
-      <a href="#">FAQs</a>
-      <a href="#">Contact Us</a>
+      <a href="{{ url_for('help') }}">Help Center</a>
+      <a href="{{ url_for('faq') }}">FAQs</a>
+      <a href="{{ url_for('contact') }}">Contact Us</a>
     </div>
 
     <div class="footer-col">
       <h4>Company</h4>
-      <a href="#">About Us</a>
-      <a href="#">Blog</a>
-      <a href="#">Privacy Policy</a>
-      <a href="#">Terms of Use</a>
+      <a href="{{ url_for('about') }}">About Us</a>
+
+      
+      
+      <a href="{{ url_for('blog') }}">Blog</a>
+      <a href="{{ url_for('privacy') }}">Privacy Policy</a>
+      <a href="{{ url_for('terms') }}">Terms of Use</a>
     </div>
   </div>
 
@@ -1082,9 +1094,9 @@
       © 2026 <strong>AI BG Remover</strong> · Powered by <strong>TECHVIMAN</strong>
     </div>
     <div style="display:flex; gap:20px;">
-      <a href="#" class="nav-link">Privacy</a>
-      <a href="#" class="nav-link">Terms</a>
-      <a href="#" class="nav-link">Cookies</a>
+      <a href="{{ url_for('privacy') }}" class="nav-link">Privacy</a>
+      <a href="{{ url_for('terms') }}" class="nav-link">Terms</a>
+      <a href="{{ url_for('cookies') }}" class="nav-link">Cookies</a>
     </div>
   </div>
 </footer>
@@ -1118,6 +1130,12 @@
       let customBgUrl = "";
       let isShowingOriginal = false;
       let currentBg = { type: "color", value: "transparent", blur: 0 };
+
+
+
+
+
+
 
 
 

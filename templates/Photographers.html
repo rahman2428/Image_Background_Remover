@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Photographers | TECHVIMAN AI Precision</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-deep: #020617;
+            --accent-cyan: #38bdf8;
+            --glass: rgba(15, 23, 42, 0.8);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: #ffffff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 100px 24px; }
+
+        .header-area { text-align: center; margin-bottom: 80px; }
+        .header-area h1 { font-size: 3rem; font-weight: 800; margin-bottom: 20px; }
+        .header-area span { color: var(--accent-cyan); }
+
+        /* Comparison Slider Container */
+        .compare-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .compare-card {
+            background: var(--glass);
+            border-radius: 30px;
+            padding: 30px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .image-box {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            background: #1e293b;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .badge-type {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 5px 15px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 800;
+        }
+
+        .others-badge { background: #ef4444; color: white; }
+        .techviman-badge { background: var(--accent-cyan); color: #000; }
+
+        .image-box img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Feature List */
+        .photo-features {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 80px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .feature-item { text-align: center; max-width: 250px; }
+        .feature-item i { font-size: 2.5rem; color: var(--accent-cyan); margin-bottom: 15px; }
+
+        @media (max-width: 768px) { .compare-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="header-area">
+            <h1>Engineered for <span>Professional Photographers</span></h1>
+            <p style="color: #94a3b8; max-width: 700px; margin: 0 auto;">
+                Don't compromise on your pixels. Compare the surgical precision of TECHVIMAN AI against generic tools.
+            </p>
+        </header>
+
+        <div class="compare-grid">
+            <div class="compare-card">
+                <div class="image-box">
+                    <span class="badge-type others-badge">Generic AI Tool</span>
+                    <i class="fas fa-image" style="font-size: 5rem; opacity: 0.2;"></i>
+                    </div>
+                <h3>Jagged & Blurry Edges</h3>
+                <p style="color: #94a3b8;">Lost detail in hair, fur, and complex backgrounds. Compressed resolution.</p>
+            </div>
+
+            <div class="compare-card" style="border-color: var(--accent-cyan);">
+                <div class="image-box">
+                    <span class="badge-type techviman-badge">TECHVIMAN AI</span>
+                    <i class="fas fa-magic" style="font-size: 5rem; color: var(--accent-cyan); opacity: 0.3;"></i>
+                    </div>
+                <h3>Surgical Pixel Accuracy</h3>
+                <p style="color: #94a3b8;">99.9% precise segmentation with Ultra HD export for high-end printing.</p>
+            </div>
+        </div>
+
+        <section class="photo-features">
+            <div class="feature-item">
+                <i class="fas fa-expand-arrows-alt"></i>
+                <h3>Full Resolution</h3>
+                <p style="color: #94a3b8;">No 500px limits. Download original HD resolution for every single photo.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-camera-retro"></i>
+                <h3>RAW Support</h3>
+                <p style="color: #94a3b8;">Optimized to handle high-fidelity images directly from professional DSLR/Mirrorless cameras.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Zero Storage</h3>
+                <p style="color: #94a3b8;">Your creative assets are purged instantly after processing, ensuring 100% privacy.</p>
+            </div>
+        </section>
+
+        <div style="text-align: center; margin-top: 80px; padding: 50px; background: rgba(56, 189, 248, 0.05); border-radius: 30px;">
+            <h2>The B-Tech Standard of Excellence</h2>
+            <p style="color: #94a3b8;">Built on a high-concurrency cloud stack to deliver professional results in seconds.</p>
+            <a href="/" style="background: #fff; color: #000; padding: 15px 40px; border-radius: 50px; text-decoration: none; font-weight: 800; display: inline-block; margin-top: 20px;">TEST THE QUALITY NOW</a>
+        </div>
+    </div>
+
+</body>
+</html>

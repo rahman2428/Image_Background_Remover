@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Integration | TECHVIMAN AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #020617;
+            --surface: #0f172a;
+            --accent: #38bdf8;
+            --text-main: #f1f5f9;
+            --text-dim: #94a3b8;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 100px 24px; }
+
+        /* Hero Section */
+        .cloud-hero { text-align: center; margin-bottom: 80px; }
+        .cloud-hero h1 { font-size: 3.5rem; font-weight: 800; margin-bottom: 20px; }
+        .cloud-hero span { color: var(--accent); }
+        .cloud-hero p { color: var(--text-dim); font-size: 1.2rem; max-width: 800px; margin: 0 auto; }
+
+        /* Cloud Providers Grid */
+        .provider-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+        .provider-card {
+            background: var(--surface);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            transition: 0.3s;
+        }
+        .provider-card:hover { border-color: var(--accent); transform: translateY(-10px); }
+        .provider-card i { font-size: 3rem; margin-bottom: 20px; }
+
+        /* Integration Steps */
+        .integration-steps { margin-top: 100px; }
+        .step {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 50px;
+            align-items: flex-start;
+        }
+        .step-num {
+            background: var(--accent);
+            color: #000;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+        .step-content h3 { margin: 0 0 10px 0; font-size: 1.5rem; }
+        .step-content p { color: var(--text-dim); }
+
+        /* CTA */
+        .cta-banner {
+            background: linear-gradient(90deg, #0f172a, #1e293b);
+            padding: 60px;
+            border-radius: 32px;
+            text-align: center;
+            border: 1px solid var(--accent);
+            margin-top: 80px;
+        }
+        .btn-cloud {
+            background: var(--accent);
+            color: #000;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            display: inline-block;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="cloud-hero">
+            <h1>Cloud <span>Integration</span></h1>
+            <p>Deploy TECHVIMAN's neural processing engine into your existing cloud infrastructure with ease.</p>
+        </header>
+
+        <div class="provider-grid">
+            <div class="provider-card">
+                <i class="fab fa-aws" style="color: #FF9900;"></i>
+                <h3>AWS</h3>
+                <p style="color: var(--text-dim);">Seamless S3 bucket integration for automated image processing.</p>
+            </div>
+            <div class="provider-card">
+                <i class="fab fa-google" style="color: #4285F4;"></i>
+                <h3>Google Cloud</h3>
+                <p style="color: var(--text-dim);">Utilize Firebase or Google Cloud Storage triggers for your workflow.</p>
+            </div>
+            <div class="provider-card">
+                <i class="fab fa-microsoft" style="color: #00A4EF;"></i>
+                <h3>Azure</h3>
+                <p style="color: var(--text-dim);">Enterprise-ready integration for Azure Blob Storage and Logic Apps.</p>
+            </div>
+            <div class="provider-card">
+                <i class="fas fa-cubes" style="color: #38bdf8;"></i>
+                <h3>Docker</h3>
+                <p style="color: var(--text-dim);">Containerized AI engine deployment for custom server architectures.</p>
+            </div>
+        </div>
+
+        <section class="integration-steps">
+            <h2>Deployment Pipeline</h2>
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <h3>Environment Setup</h3>
+                    <p>Configure your cloud environment variables and ensure high-resolution data throughput is optimized for Ultra HD processing.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <h3>Webhook Configuration</h3>
+                    <p>Set up secure webhooks to receive real-time updates as our AI engine completes surgical background removal on your files.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <h3>Infinite Scaling</h3>
+                    <p>Our infrastructure allows your integration to handle thousands of requests per second without latency spikes.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="cta-banner">
+            <h2>Scale Your Workflow with TECHVIMAN</h2>
+            <p style="color: var(--text-dim);">Ready to build the next generation of visual apps? Let's connect.</p>
+            <a href="/contact" class="btn-cloud">Connect Cloud Engineer</a>
+        </div>
+    </div>
+
+</body>
+</html>

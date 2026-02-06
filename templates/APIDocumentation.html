@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Documentation | TECHVIMAN AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #020617;
+            --sidebar: #0f172a;
+            --accent: #38bdf8;
+            --code-bg: #1e293b;
+            --text-main: #f1f5f9;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            display: flex;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 280px;
+            height: 100vh;
+            background: var(--sidebar);
+            padding: 40px 20px;
+            position: fixed;
+            border-right: 1px solid rgba(255,255,255,0.05);
+        }
+        .sidebar h2 { font-size: 1.2rem; margin-bottom: 30px; color: var(--accent); }
+        .nav-link { display: block; color: #94a3b8; text-decoration: none; margin-bottom: 15px; font-size: 0.95rem; transition: 0.3s; }
+        .nav-link:hover, .nav-link.active { color: #fff; transform: translateX(5px); }
+
+        /* Main Content Area */
+        .main-content { margin-left: 320px; padding: 80px 40px; max-width: 900px; }
+
+        .endpoint-badge {
+            background: #10b981;
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            margin-right: 10px;
+        }
+
+        code { font-family: 'Fira Code', monospace; background: var(--code-bg); padding: 2px 6px; border-radius: 4px; color: var(--accent); }
+
+        .code-block {
+            background: #000;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .code-block pre { margin: 0; color: #d1d5db; overflow-x: auto; }
+
+        .parameter-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        .parameter-table th, .parameter-table td {
+            text-align: left;
+            padding: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .parameter-table th { color: var(--accent); text-transform: uppercase; font-size: 0.8rem; }
+
+        .response-success { border-left: 4px solid #10b981; padding-left: 20px; }
+
+        @media (max-width: 900px) {
+            .sidebar { display: none; }
+            .main-content { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <h2>TECHVIMAN API</h2>
+        <a href="#introduction" class="nav-link active">Introduction</a>
+        <a href="#authentication" class="nav-link">Authentication</a>
+        <a href="#remove-bg" class="nav-link">Remove Background</a>
+        <a href="#errors" class="nav-link">Error Codes</a>
+    </nav>
+
+    <main class="main-content">
+        <section id="introduction">
+            <h1>API Documentation</h1>
+            <p>Welcome to the <span style="color:var(--accent)">TECHVIMAN AI</span> background removal API. Our RESTful API allows you to integrate high-precision, HD image processing into your own applications with surgical accuracy.</p>
+        </section>
+
+        <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.05); margin: 60px 0;">
+
+        <section id="authentication">
+            <h2>Authentication</h2>
+            <p>Currently, the TECHVIMAN API is in a <span class="endpoint-badge" style="background: #f59e0b;">Public Preview</span>. During this phase, you can test the endpoint without an API key for up to 50 requests per day.</p>
+        </section>
+
+        <section id="remove-bg" style="margin-top: 80px;">
+            <h2>Remove Background</h2>
+            <p><span class="endpoint-badge">POST</span> <code>https://api.techviman.com/v1/remove-bg</code></p>
+            
+            <h3>Parameters</h3>
+            <table class="parameter-table">
+                <thead>
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>image_file</code></td>
+                        <td>File</td>
+                        <td>The image you want to process (JPG/PNG). Max 10MB.</td>
+                    </tr>
+                    <tr>
+                        <td><code>output_format</code></td>
+                        <td>String</td>
+                        <td>Either <code>png</code> or <code>webp</code>. Default is <code>png</code>.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Example Request (Python)</h3>
+            <div class="code-block">
+                <pre>
+import requests
+
+url = "https://api.techviman.com/v1/remove-bg"
+files = {'image_file': open('photo.jpg', 'rb')}
+response = requests.post(url, files=files)
+
+with open('result.png', 'wb') as out:
+    out.write(response.content)</pre>
+            </div>
+
+            <div class="response-success">
+                <h3>Response</h3>
+                <p>Returns a <code>200 OK</code> status and the processed image binary data in <strong>Ultra HD</strong> resolution.</p>
+            </div>
+        </section>
+
+        <footer style="margin-top: 100px; color: #64748b; font-size: 0.9rem; text-align: center;">
+            &copy; 2026 TECHVIMAN Engineering Lab. Built for Developers.
+        </footer>
+    </main>
+
+</body>
+</html>

@@ -5,7 +5,7 @@ pillow
 rembg
 onnxruntime
 numpy
-
+Jinja2Templates
 
 
 # .venv\Scripts\activate

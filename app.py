@@ -1,43 +1,102 @@
-from fastapi import FastAPI, UploadFile, File, Form, Response
+from fastapi import FastAPI, UploadFile, File, Form, Response, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.concurrency import run_in_threadpool
+from fastapi.templating import Jinja2Templates
+from fastapi.staticfiles import StaticFiles
 from rembg import remove, new_session
 import uvicorn
 
 app = FastAPI()
 
-# --- 1. LOAD ALL 3 MODELS ---
-# हम तीनों मॉडल्स को तैयार रखेंगे ताकि यूजर स्विच कर सके
+# --- 1. MOUNT STATIC FILES ---
+# यह आपकी CSS, Images और JS फाइलों को लोड करने के लिए जरूरी है
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
+# --- 2. LOAD MODELS ---
 sessions = {
-    "birefnet-general": new_session("birefnet-general"), # Best for Hair/Pro
-    "u2net": new_session("u2net"),                       # Best for Solid Objects
-    "isnet-general-use": new_session("isnet-general-use") # Best for Spokes/Edges
+    "birefnet-general": new_session("birefnet-general"),
+    "u2net": new_session("u2net"),
+    "isnet-general-use": new_session("isnet-general-use")
 }
 
-# ---------------- FRONTEND ----------------
-@app.get("/", response_class=HTMLResponse)
-def home():
-    # Make sure index.html is in the same folder
-    with open("index.html", "r", encoding="utf-8") as f:
-        return f.read()
+templates = Jinja2Templates(directory="templates")
 
-# ---------------- BACKEND ----------------
+# ---------------- FRONTEND ROUTES ----------------
+
+@app.get("/", response_class=HTMLResponse)
+async def home(request: Request):
+    return templates.TemplateResponse("index.html", {"request": request})
+
+@app.get("/about", response_class=HTMLResponse)
+async def about(request: Request):
+    return templates.TemplateResponse("about.html", {"request": request})
+
+@app.get("/privacy", response_class=HTMLResponse)
+async def privacy(request: Request):
+    return templates.TemplateResponse("PrivacyPolicy.html", {"request": request})
+
+@app.get("/help", response_class=HTMLResponse)
+async def help(request: Request):
+    return templates.TemplateResponse("HelpCenter.html", {"request": request})
+
+@app.get("/faq", response_class=HTMLResponse)
+async def faq(request: Request):
+    return templates.TemplateResponse("FAQs.html", {"request": request})
+
+@app.get("/contact", response_class=HTMLResponse)
+async def contact(request: Request):
+    return templates.TemplateResponse("ContactUs.html", {"request": request})
+
+@app.get("/blog", response_class=HTMLResponse)
+async def blog(request: Request):
+    return templates.TemplateResponse("Blog.html", {"request": request})
+
+@app.get("/terms", response_class=HTMLResponse)
+async def terms(request: Request):
+    return templates.TemplateResponse("TermsofUse.html", {"request": request})
+
+@app.get("/api-docs", response_class=HTMLResponse)
+async def api_docs(request: Request):
+    return templates.TemplateResponse("APIDocumentation.html", {"request": request})
+
+@app.get("/cloud-integration", response_class=HTMLResponse)
+async def cloud_integration(request: Request):
+    return templates.TemplateResponse("CloudIntegration.html", {"request": request})
+
+@app.get("/all-features", response_class=HTMLResponse)
+async def all_features(request: Request):
+    return templates.TemplateResponse("AllFeatures.html", {"request": request})
+
+@app.get("/developer-resources", response_class=HTMLResponse)
+async def developer_resources(request: Request):
+    return templates.TemplateResponse("Developers.html", {"request": request})
+
+@app.get("/how-to-use", response_class=HTMLResponse)
+async def how_to_use(request: Request):
+    return templates.TemplateResponse("HowToUse.html", {"request": request})
+
+@app.get("/photographers", response_class=HTMLResponse)
+async def photographers(request: Request):
+    return templates.TemplateResponse("Photographers.html", {"request": request})
+
+@app.get("/cookies", response_class=HTMLResponse)
+async def cookies(request: Request):
+    return templates.TemplateResponse("Cookies.html", {"request": request})
+
+
+
+
+# ---------------- BACKEND PROCESSING ----------------
+
 @app.post("/remove-bg")
 async def remove_bg(
     file: UploadFile = File(...), 
-    model_type: str = Form("birefnet-general") # Default: BiRefNet
+    model_type: str = Form("birefnet-general")
 ):
     image_bytes = await file.read()
-
-    # 1. SELECT MODEL
     session = sessions.get(model_type, sessions["birefnet-general"])
 
-    # 2. PROCESS IMAGE
     try:
-        # NOTE: BiRefNet और ISNet के लिए 'alpha_matting=False' ही बेहतर है 
-        # क्योंकि वे खुद Transparency calculate करते हैं।
-        # 'alpha_matting=True' बालों को खराब कर सकता है।
-        
         output_bytes = await run_in_threadpool(
             remove,
             image_bytes,

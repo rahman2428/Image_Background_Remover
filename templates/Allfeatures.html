@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Features | TECHVIMAN AI Capabilities</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #020617;
+            --accent-blue: #38bdf8;
+            --card-glass: rgba(15, 23, 42, 0.8);
+            --border-glow: rgba(56, 189, 248, 0.2);
+            --text-silver: #94a3b8;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 100px 24px; }
+
+        /* Feature Header */
+        .header-section { text-align: center; margin-bottom: 100px; }
+        .header-section h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; letter-spacing: -2px; }
+        .header-section h1 span { color: var(--accent-blue); }
+        .header-section p { color: var(--text-silver); font-size: 1.2rem; max-width: 700px; margin: 0 auto; }
+
+        /* Feature Grid System */
+        .feature-bento {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-box {
+            background: var(--card-glass);
+            border: 1px solid var(--border-glow);
+            padding: 45px;
+            border-radius: 35px;
+            position: relative;
+            overflow: hidden;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .feature-box:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 25px 50px -12px rgba(56, 189, 248, 0.2);
+        }
+
+        .icon-wrap {
+            width: 70px;
+            height: 70px;
+            background: rgba(56, 189, 248, 0.1);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .icon-wrap i { font-size: 2rem; color: var(--accent-blue); }
+
+        .feature-box h3 { font-size: 1.8rem; margin-bottom: 15px; }
+        .feature-box p { color: var(--text-silver); font-size: 1rem; }
+
+        .tech-badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-blue);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        /* Compare CTA */
+        .compare-banner {
+            margin-top: 120px;
+            background: linear-gradient(135deg, #0f172a 0%, #020617 100%);
+            padding: 80px 40px;
+            border-radius: 40px;
+            text-align: center;
+            border: 1px solid var(--border-glow);
+        }
+
+        .btn-launch {
+            background: var(--accent-blue);
+            color: #000;
+            padding: 20px 50px;
+            border-radius: 100px;
+            font-weight: 800;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 30px;
+            transition: 0.3s;
+        }
+        .btn-launch:hover { transform: scale(1.05); filter: brightness(1.1); }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="header-section">
+            <div class="tech-badge">Advanced Neural Engine</div>
+            <h1>The Power of <span>TECHVIMAN</span></h1>
+            <p>We combine surgical precision with unlimited accessibility to redefine AI photo editing.</p>
+        </header>
+
+        <div class="feature-bento">
+            <div class="feature-box">
+                <div class="icon-wrap"><i class="fas fa-expand"></i></div>
+                <h3>Ultra HD Export</h3>
+                <p>Don't settle for previews. Our engine allows full-resolution downloads up to 4K quality for free. Perfect for large-format printing and professional design.</p>
+            </div>
+
+            <div class="feature-box">
+                <div class="icon-wrap"><i class="fas fa-magic"></i></div>
+                <h3>Surgical Edge Detection</h3>
+                <p>Proprietary algorithms handle difficult textures like fur, hair, and lace with 99.9% accuracy. No more jagged edges or manual touch-ups.</p>
+            </div>
+
+            <div class="feature-box">
+                <div class="icon-wrap"><i class="fas fa-layer-group"></i></div>
+                <h3>Batch Processing</h3>
+                <p>Upload multiple images and let our AI handle the rest simultaneously. Engineered for B-Tech students and developers who value time efficiency.</p>
+            </div>
+
+            <div class="feature-box">
+                <div class="icon-wrap"><i class="fas fa-user-secret"></i></div>
+                <h3>Zero-Trace Privacy</h3>
+                <p>Your data stays yours. Our "Instant Purge" system wipes your images from our temporary cache the moment your download is complete.</p>
+            </div>
+
+            <div class="feature-box">
+                <div class="icon-wrap"><i class="fas fa-bolt"></i></div>
+                <h3>GPU-Accelerated Speed</h3>
+                <p>Built on high-performance cloud infrastructure to process your images in under 3 seconds. No waiting queues, ever.</p>
+            </div>
+
+            <div class="feature-box">
+                <div class="icon-wrap"><i class="fas fa-cloud-sun"></i></div>
+                <h3>Background Replacement</h3>
+                <p>Swap backgrounds instantly with our built-in library or upload your own custom sceneries to match your branding.</p>
+            </div>
+        </div>
+
+        <section class="compare-banner">
+            <h2>Ready to experience the best?</h2>
+            <p style="color: var(--text-silver);">Always free, always HD, always TECHVIMAN.</p>
+            <a href="/" class="btn-launch">GET STARTED FOR FREE</a>
+        </section>
+    </div>
+
+</body>
+</html>
