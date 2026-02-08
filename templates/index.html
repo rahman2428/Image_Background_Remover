@@ -43,148 +43,139 @@
         overflow-x: hidden;
       }
 
-
-
-
-
-
       /* navebar style */
 
       /* --- Navbar Premium Styles --- */
- 
- 
+
       /* --- PROFESSIONAL RESPONSIVE NAVBAR --- */
-.navbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 2000;
-  background: rgba(15, 23, 42, 0.85);
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 5%;
-  height: 70px;
-}
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 2000;
+        background: rgba(15, 23, 42, 0.85);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 5%;
+        height: 70px;
+      }
 
-.nav-logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  font-size: 20px;
-  font-weight: 800;
-  color: white;
-}
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        font-size: 20px;
+        font-weight: 800;
+        color: white;
+      }
 
-.nav-logo i {
-  color: var(--primary);
-  font-size: 24px;
-}
+      .nav-logo i {
+        color: var(--primary);
+        font-size: 24px;
+      }
 
-/* Desktop Menu */
-.nav-menu {
-  display: flex;
-  gap: 30px;
-  align-items: center;
-}
+      /* Desktop Menu */
+      .nav-menu {
+        display: flex;
+        gap: 30px;
+        align-items: center;
+      }
 
-.nav-link {
-  text-decoration: none;
-  color: #94a3b8;
-  font-size: 14px;
-  font-weight: 500;
-  transition: 0.3s;
-}
+      .nav-link {
+        text-decoration: none;
+        color: #94a3b8;
+        font-size: 14px;
+        font-weight: 500;
+        transition: 0.3s;
+      }
 
-.nav-link:hover {
-  color: var(--primary);
-}
+      .nav-link:hover {
+        color: var(--primary);
+      }
 
-.nav-cta {
-  background: var(--primary);
-  color: white;
-  padding: 10px 22px;
-  border-radius: 10px;
-  font-weight: 600;
-  border: none;
-  cursor: pointer;
-  transition: 0.3s;
-}
+      .nav-cta {
+        background: var(--primary);
+        color: white;
+        padding: 10px 22px;
+        border-radius: 10px;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+      }
 
-.nav-cta:hover {
-  box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
-  transform: translateY(-1px);
-}
+      .nav-cta:hover {
+        box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+        transform: translateY(-1px);
+      }
 
-/* Mobile Toggle */
-.mobile-toggle {
-  display: none;
-  color: white;
-  font-size: 24px;
-  cursor: pointer;
-}
+      /* Mobile Toggle */
+      .mobile-toggle {
+        display: none;
+        color: white;
+        font-size: 24px;
+        cursor: pointer;
+      }
 
-/* Mobile Menu Drawer */
-.mobile-drawer {
-  position: fixed;
-  top: 0;
-  right: -100%;
-  width: 80%;
-  max-width: 300px;
-  height: 100vh;
-  background: #0f172a;
-  z-index: 2100;
-  padding: 80px 30px;
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: -10px 0 30px rgba(0,0,0,0.5);
-}
+      /* Mobile Menu Drawer */
+      .mobile-drawer {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 300px;
+        height: 100vh;
+        background: #0f172a;
+        z-index: 2100;
+        padding: 80px 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+      }
 
-.mobile-drawer.open {
-  right: 0;
-}
+      .mobile-drawer.open {
+        right: 0;
+      }
 
-.overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.6);
-  z-index: 2050;
-  display: none;
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-}
+      .overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 2050;
+        display: none;
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+      }
 
-.overlay.show {
-  display: block;
-}
+      .overlay.show {
+        display: block;
+      }
 
-@media (max-width: 992px) {
-  .nav-menu { display: none; }
-  .mobile-toggle { display: block; }
-  body { padding-top: 70px; }
-}
+      @media (max-width: 992px) {
+        .nav-menu {
+          display: none;
+        }
+        .mobile-toggle {
+          display: block;
+        }
+        body {
+          padding-top: 70px;
+        }
+      }
 
-@media (min-width: 993px) {
-    body { padding-top: 90px; }
-}
-
-
-
-
-     
- 
-
-
-
-
-
+      @media (min-width: 993px) {
+        body {
+          padding-top: 90px;
+        }
+      }
 
       /* --- TOAST NOTIFICATION STYLES --- */
       .toast-container {
@@ -364,84 +355,87 @@
         }
       }
 
-       
-
       /* --- Advance Professional AI Model Selector --- */
-.model-select-container {
-    margin: 25px 0;
-    text-align: left;
-    width: 100%;
-    animation: fadeIn 0.5s ease-out;
-}
+      .model-select-container {
+        margin: 25px 0;
+        text-align: left;
+        width: 100%;
+        animation: fadeIn 0.5s ease-out;
+      }
 
-.model-select-label {
-    font-size: 11px;
-    color: var(--primary); /* आपकी थीम का प्राइमरी कलर */
-    text-transform: uppercase;
-    letter-spacing: 1.2px;
-    margin-bottom: 10px;
-    display: block;
-    font-weight: 800;
-    margin-left: 5px;
-    opacity: 0.9;
-}
+      .model-select-label {
+        font-size: 11px;
+        color: var(--primary); /* आपकी थीम का प्राइमरी कलर */
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        margin-bottom: 10px;
+        display: block;
+        font-weight: 800;
+        margin-left: 5px;
+        opacity: 0.9;
+      }
 
-.custom-select-wrapper {
-    position: relative;
-    display: flex;
-    align-items: center;
-}
+      .custom-select-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
 
-.model-select {
-    width: 100%;
-    padding: 16px 20px;
-    border-radius: 16px;
-    background: rgba(30, 41, 59, 0.7); /* Deep glass background */
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #f8fafc;
-    font-size: 14px;
-    font-weight: 500;
-    outline: none;
-    cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    appearance: none;
-    -webkit-appearance: none;
-    /* Custom Modern Arrow SVG */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236366f1'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 20px center;
-    background-size: 18px;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-}
+      .model-select {
+        width: 100%;
+        padding: 16px 20px;
+        border-radius: 16px;
+        background: rgba(30, 41, 59, 0.7); /* Deep glass background */
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #f8fafc;
+        font-size: 14px;
+        font-weight: 500;
+        outline: none;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        appearance: none;
+        -webkit-appearance: none;
+        /* Custom Modern Arrow SVG */
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236366f1'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 20px center;
+        background-size: 18px;
+        box-shadow:
+          0 4px 6px -1px rgba(0, 0, 0, 0.1),
+          0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      }
 
-.model-select:hover {
-    border-color: var(--primary);
-    background-color: rgba(30, 41, 59, 0.9);
-    box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
-    transform: translateY(-1px);
-}
+      .model-select:hover {
+        border-color: var(--primary);
+        background-color: rgba(30, 41, 59, 0.9);
+        box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
+        transform: translateY(-1px);
+      }
 
-.model-select:focus {
-    border-color: var(--secondary);
-    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
-}
+      .model-select:focus {
+        border-color: var(--secondary);
+        box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
+      }
 
-.model-select option {
-    background: #0f172a; /* Darkest theme color */
-    color: #f1f5f9;
-    padding: 15px;
-    font-size: 14px;
-}
+      .model-select option {
+        background: #0f172a; /* Darkest theme color */
+        color: #f1f5f9;
+        padding: 15px;
+        font-size: 14px;
+      }
 
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-
-
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
 
       .btn {
         width: 100%;
@@ -576,125 +570,127 @@
         cursor: pointer;
       }
 
-
-
-
-
-
- 
       /* --- ENHANCED PROFESSIONAL FOOTER --- */
-.saas-footer {
-  width: 100%;
-  background: rgba(15, 23, 42, 0.8); /* Slightly darker for contrast */
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 80px 5% 40px;
-  margin-top: 100px; /* Space from the main card */
-  color: #94a3b8;
-}
+      .saas-footer {
+        width: 100%;
+        background: rgba(15, 23, 42, 0.8); /* Slightly darker for contrast */
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 80px 5% 40px;
+        margin-top: 100px; /* Space from the main card */
+        color: #94a3b8;
+      }
 
-.footer-grid {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1.5fr repeat(4, 1fr);
-  gap: 40px;
-  margin-bottom: 60px;
-}
+      .footer-grid {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1.5fr repeat(4, 1fr);
+        gap: 40px;
+        margin-bottom: 60px;
+      }
 
-.footer-brand h2 {
-  color: white;
-  font-size: 24px;
-  margin-bottom: 15px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
+      .footer-brand h2 {
+        color: white;
+        font-size: 24px;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
 
-.footer-brand p {
-  font-size: 14px;
-  line-height: 1.6;
-  margin-bottom: 20px;
-}
+      .footer-brand p {
+        font-size: 14px;
+        line-height: 1.6;
+        margin-bottom: 20px;
+      }
 
-.social-links {
-  display: flex;
-  gap: 15px;
-}
+      .social-links {
+        display: flex;
+        gap: 15px;
+      }
 
-.social-links a {
-  width: 36px;
-  height: 36px;
-  background: rgba(255,255,255,0.05);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  transition: 0.3s;
-  text-decoration: none;
-}
+      .social-links a {
+        width: 36px;
+        height: 36px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        transition: 0.3s;
+        text-decoration: none;
+      }
 
-.social-links a:hover {
-  background: var(--primary);
-  transform: translateY(-3px);
-}
+      .social-links a:hover {
+        background: var(--primary);
+        transform: translateY(-3px);
+      }
 
-.footer-col h4 {
-  color: white;
-  font-size: 15px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-bottom: 25px;
-}
+      .footer-col h4 {
+        color: white;
+        font-size: 15px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 25px;
+      }
 
-.footer-col a {
-  display: block;
-  color: #94a3b8;
-  text-decoration: none;
-  margin-bottom: 12px;
-  font-size: 14px;
-  transition: 0.2s;
-}
+      .footer-col a {
+        display: block;
+        color: #94a3b8;
+        text-decoration: none;
+        margin-bottom: 12px;
+        font-size: 14px;
+        transition: 0.2s;
+      }
 
-.footer-col a:hover {
-  color: var(--primary);
-  padding-left: 5px;
-}
+      .footer-col a:hover {
+        color: var(--primary);
+        padding-left: 5px;
+      }
 
-.footer-bottom {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding-top: 30px;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 13px;
-}
+      .footer-bottom {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding-top: 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+      }
 
-.footer-bottom strong { color: white; }
+      .footer-bottom strong {
+        color: white;
+      }
 
-/* Responsive Grid */
-@media (max-width: 992px) {
-  .footer-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .footer-brand { grid-column: span 2; margin-bottom: 20px; }
-}
+      /* Responsive Grid */
+      @media (max-width: 992px) {
+        .footer-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .footer-brand {
+          grid-column: span 2;
+          margin-bottom: 20px;
+        }
+      }
 
-@media (max-width: 600px) {
-  .footer-grid { grid-template-columns: 1fr; }
-  .footer-brand { grid-column: span 1; }
-  .footer-bottom { flex-direction: column; gap: 15px; text-align: center; }
-}
-
-
-
-
-
+      @media (max-width: 600px) {
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+        .footer-brand {
+          grid-column: span 1;
+        }
+        .footer-bottom {
+          flex-direction: column;
+          gap: 15px;
+          text-align: center;
+        }
+      }
 
       .rating-box {
         background: rgba(255, 255, 255, 0.03);
@@ -765,49 +761,84 @@
   <body>
     <div id="toast-container" class="toast-container"></div>
 
+    <!-- --- NAVBAR   -->
 
-  <!-- --- NAVBAR   -->
+    <div class="overlay" id="navOverlay"></div>
 
- <div class="overlay" id="navOverlay"></div>
+    <nav class="navbar">
+      <a href="#" class="nav-logo">
+        <i class="fas fa-wand-magic-sparkles"></i>
+        <span>BG Remover & Editor</span>
+      </a>
 
-<nav class="navbar">
-  <a href="#" class="nav-logo">
-    <i class="fas fa-wand-magic-sparkles"></i>
-    <span>BG Remover & Editor</span>
-  </a>
+      <div class="nav-menu">
+        <a href="#" class="nav-link">Home</a>
+        <a href="#" class="nav-link">AI Tools</a>
+        <!-- <a href="#" class="nav-link">About developer</a> -->
+        <a href="{{ url_for('how_to_use') }}" class="nav-link">How to use</a>
+        <button href="#" class="nav-cta">TECHVIMAN</button>
+      </div>
 
-  <div class="nav-menu">
-    <a href="#" class="nav-link">Home</a>
-    <a href="#" class="nav-link">AI Tools</a>
-    <!-- <a href="#" class="nav-link">About developer</a> -->
-    <a href="{{ url_for('how_to_use') }}" class="nav-link">How to use</a>
-    <button href="#" class="nav-cta">TECHVIMAN</button>
-  </div>
+      <div class="mobile-toggle" id="menuOpen">
+        <i class="fas fa-bars"></i>
+      </div>
+    </nav>
 
-  <div class="mobile-toggle" id="menuOpen">
-    <i class="fas fa-bars"></i>
-  </div>
-</nav>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div
+        style="
+          position: absolute;
+          top: 20px;
+          right: 20px;
+          color: white;
+          font-size: 24px;
+        "
+        id="menuClose"
+      >
+        <i class="fas fa-times"></i>
+      </div>
+      <a href="#" class="nav-link" style="font-size: 18px">Home</a>
+      <a href="#" class="nav-link" style="font-size: 18px">AI Tools</a>
+      <!-- <a href="#" class="nav-link" style="font-size: 18px;">About developer</a> -->
+      <a
+        href="{{ url_for('how_to_use') }}"
+        class="nav-link"
+        style="font-size: 18px"
+        >How to use</a
+      >
 
-<div class="mobile-drawer" id="mobileDrawer">
-  <div style="position:absolute; top:20px; right:20px; color:white; font-size:24px;" id="menuClose">
-    <i class="fas fa-times"></i>
-  </div>
-  <a href="#" class="nav-link" style="font-size: 18px;">Home</a>
-  <a href="#" class="nav-link" style="font-size: 18px;">AI Tools</a>
-  <!-- <a href="#" class="nav-link" style="font-size: 18px;">About developer</a> -->
-  <a href="{{ url_for('how_to_use') }}" class="nav-link" style="font-size: 18px;">How to use</a>
-
-
-  <button href="#" class="nav-cta" style="margin-top: 20px;">TECHVIMAN</button>
-</div>
-
+      <button href="#" class="nav-cta" style="margin-top: 20px">
+        TECHVIMAN
+      </button>
+    </div>
 
     <div class="card">
       <h1>TECHVIMAN BG Remover & Editor</h1>
-      <p class="subtitle">Remove background & Add Custom Color/Blur/Gradient BG</p>
+      <p class="subtitle">
+        Remove background & Add Custom Color/Blur/Gradient BG
+      </p>
 
       <form id="uploadForm">
+
+
+
+
+
+
+        <!-- add CAPTCHA  -->
+
+        <!-- <div
+          class="g-recaptcha"
+          data-sitekey="6LcqC2MsAAAAANEHUCfzQVAYy-tJ9FfsL_P8u0kc"
+          data-theme="dark"
+        ></div> -->
+
+
+
+
+
+
+
         <label class="upload-area" id="dropZone">
           <i
             class="fas fa-cloud-upload-alt"
@@ -827,18 +858,27 @@
           </div>
         </div>
 
-   <div class="model-select-container" id="modelSelectionDiv" style="display:none;">
-    <label class="model-select-label">
-        <i class="fas fa-microchip" style="margin-right: 5px;"></i> Processing Engine
-    </label>
-    <div class="custom-select-wrapper">
-        <select id="modelSelect" class="model-select">
-            <option value="birefnet-general">💎 Ultra HD  — Best for Portraits</option>
-            <option value="u2net">⚡ Standard  — Fast for Products</option>
-            <option value="isnet-general-use">🎯 Sharp Edges  — For Objects</option>
-        </select>
-    </div>
-</div>
+        <div
+          class="model-select-container"
+          id="modelSelectionDiv"
+          style="display: none"
+        >
+          <label class="model-select-label">
+            <i class="fas fa-microchip" style="margin-right: 5px"></i>
+            Processing Engine
+          </label>
+          <div class="custom-select-wrapper">
+            <select id="modelSelect" class="model-select">
+              <option value="birefnet-general">
+                💎 Ultra HD — Best for Portraits
+              </option>
+              <option value="u2net">⚡ Standard — Fast for Products</option>
+              <option value="isnet-general-use">
+                🎯 Sharp Edges — For Objects
+              </option>
+            </select>
+          </div>
+        </div>
 
         <div class="controls-container" id="controlsContainer">
           <div class="action-row">
@@ -1027,86 +1067,92 @@
       </form>
     </div>
 
+    <footer class="saas-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h2>
+            <i
+              class="fas fa-wand-magic-sparkles"
+              style="color: var(--primary)"
+            ></i>
+            TECHVIMAN
+          </h2>
+          <p>
+            World-class AI background removal and photo editing tools for
+            photographers, designers, and developers.
+          </p>
+          <div class="social-links">
+            <a
+              href="https://youtube.com/@techviman_official?si=wC-KZ8dfK9tnfnsp"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="fab fa-youtube"></i>
+            </a>
 
+            <a
+              href="https://www.instagram.com/techviman_official?igsh=Z3BzcW1iaHc3N3U0"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><i class="fab fa-instagram"></i
+            ></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a
+              href="https://www.facebook.com/share/1AVmcbBhnq/"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><i class="fab fa-facebook-f"></i
+            ></a>
+            <a href="#"><i class="fab fa-telegram"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+             
+          </div>
+        </div>
 
+        <div class="footer-col">
+          <h4>Learn more</h4>
+          <a href="{{ url_for('how_to_use') }}">How to use</a>
+          <a href="{{ url_for('all_features') }}">All features</a>
+          <a href="{{ url_for('photographers') }}">Photographers</a>
 
+          <a href="{{ url_for('developer_resources') }}">Developers</a>
+        </div>
 
+        <div class="footer-col">
+          <h4>Tools & API</h4>
+          <a href="{{ url_for('api_docs') }}">API Documentation</a>
+          <a href="{{ url_for('cloud_integration') }}">Cloud Integration</a>
+        </div>
 
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="{{ url_for('help') }}">Help Center</a>
+          <a href="{{ url_for('faq') }}">FAQs</a>
+          <a href="{{ url_for('contact') }}">Contact Us</a>
+        </div>
 
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="{{ url_for('about') }}">About Us</a>
 
-
-     <footer class="saas-footer">
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <h2><i class="fas fa-wand-magic-sparkles" style="color:var(--primary)"></i> TECHVIMAN</h2>
-      <p>World-class AI background removal and photo editing tools for photographers, designers, and developers.</p>
-      <div class="social-links">
-        <a href="https://youtube.com/@techviman_official?si=wC-KZ8dfK9tnfnsp" target="_blank" rel="noopener noreferrer">
-  <i class="fab fa-youtube"></i>
-</a>
-
-        <a href="https://www.instagram.com/techviman_official?igsh=Z3BzcW1iaHc3N3U0" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
-        <a href="#"><i class="fab fa-linkedin-in"></i></a>
-        <a href="https://www.facebook.com/share/1AVmcbBhnq/" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
-        <a href="#"><i class="fab fa-telegram"></i></a>
-        <a href="#"><i class="fab fa-whatsapp"></i></a>
-        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="{{ url_for('blog') }}">Blog</a>
+          <a href="{{ url_for('privacy') }}">Privacy Policy</a>
+          <a href="{{ url_for('terms') }}">Terms of Use</a>
+        </div>
       </div>
-    </div>
 
-    <div class="footer-col">
-      <h4>Learn more</h4>
-      <a href="{{ url_for('how_to_use') }}">How to use</a>
-      <a href="{{ url_for('all_features') }}">All features</a>
-      <a href="{{ url_for('photographers') }}">Photographers</a>
-      
-      <a href="{{ url_for('developer_resources') }}">Developers</a>
-    </div>
-
-    <div class="footer-col">
-      <h4>Tools & API</h4>
-      <a href="{{ url_for('api_docs') }}">API Documentation</a>   
-      <a href="{{ url_for('cloud_integration') }}">Cloud Integration</a>
-      
-    </div>
-
-    <div class="footer-col">
-      <h4>Support</h4>
-      <a href="{{ url_for('help') }}">Help Center</a>
-      <a href="{{ url_for('faq') }}">FAQs</a>
-      <a href="{{ url_for('contact') }}">Contact Us</a>
-    </div>
-
-    <div class="footer-col">
-      <h4>Company</h4>
-      <a href="{{ url_for('about') }}">About Us</a>
-
-      
-      
-      <a href="{{ url_for('blog') }}">Blog</a>
-      <a href="{{ url_for('privacy') }}">Privacy Policy</a>
-      <a href="{{ url_for('terms') }}">Terms of Use</a>
-    </div>
-  </div>
-
-  <div class="footer-bottom">
-    <div>
-      © 2026 <strong>AI BG Remover</strong> · Powered by <strong>TECHVIMAN</strong>
-    </div>
-    <div style="display:flex; gap:20px;">
-      <a href="{{ url_for('privacy') }}" class="nav-link">Privacy</a>
-      <a href="{{ url_for('terms') }}" class="nav-link">Terms</a>
-      <a href="{{ url_for('cookies') }}" class="nav-link">Cookies</a>
-    </div>
-  </div>
-</footer>
-
-
-
-
-
-
-
+      <div class="footer-bottom">
+        <div>
+          © 2026 <strong>AI BG Remover</strong> · Powered by
+          <strong>TECHVIMAN</strong>
+        </div>
+        <div style="display: flex; gap: 20px">
+          <a href="{{ url_for('privacy') }}" class="nav-link">Privacy</a>
+          <a href="{{ url_for('terms') }}" class="nav-link">Terms</a>
+          <a href="{{ url_for('cookies') }}" class="nav-link">Cookies</a>
+        </div>
+      </div>
+    </footer>
 
     <script>
       const fileInput = document.getElementById("fileInput");
@@ -1121,7 +1167,7 @@
       const toggleBtn = document.getElementById("toggleBtn");
       const blurRange = document.getElementById("blurRange");
       const customColorPicker = document.getElementById("customColorPicker");
-      
+
       // NEW: Dropdown element
       const modelSelectionDiv = document.getElementById("modelSelectionDiv");
 
@@ -1131,36 +1177,20 @@
       let isShowingOriginal = false;
       let currentBg = { type: "color", value: "transparent", blur: 0 };
 
-
-
-
-
-
-
-
-
-
-
-
       // --- NAVBAR MOBILE LOGIC ---
-const menuOpen = document.getElementById('menuOpen');
-const menuClose = document.getElementById('menuClose');
-const mobileDrawer = document.getElementById('mobileDrawer');
-const navOverlay = document.getElementById('navOverlay');
+      const menuOpen = document.getElementById("menuOpen");
+      const menuClose = document.getElementById("menuClose");
+      const mobileDrawer = document.getElementById("mobileDrawer");
+      const navOverlay = document.getElementById("navOverlay");
 
-const toggleMenu = () => {
-    mobileDrawer.classList.toggle('open');
-    navOverlay.classList.toggle('show');
-};
+      const toggleMenu = () => {
+        mobileDrawer.classList.toggle("open");
+        navOverlay.classList.toggle("show");
+      };
 
-menuOpen.addEventListener('click', toggleMenu);
-menuClose.addEventListener('click', toggleMenu);
-navOverlay.addEventListener('click', toggleMenu);
-
-
-
-
-
+      menuOpen.addEventListener("click", toggleMenu);
+      menuClose.addEventListener("click", toggleMenu);
+      navOverlay.addEventListener("click", toggleMenu);
 
       /* --- TOAST NOTIFICATION LOGIC --- */
       function showToast(message, type = "info") {
@@ -1310,7 +1340,7 @@ navOverlay.addEventListener('click', toggleMenu);
           previewContainer.style.display = "block";
           dropZone.style.display = "none";
           controlsContainer.style.display = "none";
-          
+
           // SHOW THE DROPDOWN
           modelSelectionDiv.style.display = "block";
 
@@ -1351,10 +1381,10 @@ navOverlay.addEventListener('click', toggleMenu);
 
           const formData = new FormData();
           formData.append("file", fileInput.files[0]);
-          
+
           // SEND SELECTED MODEL
-          const modelSelect = document.getElementById('modelSelect');
-          formData.append('model_type', modelSelect.value);
+          const modelSelect = document.getElementById("modelSelect");
+          formData.append("model_type", modelSelect.value);
 
           try {
             const response = await fetch("/remove-bg", {
@@ -1368,7 +1398,7 @@ navOverlay.addEventListener('click', toggleMenu);
 
               previewImage.src = processedUrl;
               controlsContainer.style.display = "flex";
-              
+
               // Hide dropdown after processing
               modelSelectionDiv.style.display = "none";
 
@@ -1486,5 +1516,16 @@ navOverlay.addEventListener('click', toggleMenu);
           }
         });
     </script>
+
+    <!-- captcha  -->
+
+    <!-- <div
+      class="g-recaptcha"
+      data-sitekey="6LcqC2MsAAAAANEHUCfzQVAYy-tJ9FfsL_P8u0kc"
+      data-sitekey ="6LcqC2MsAAAAAJNmFNgOHlGFyxxpn1laQt37SEw1"
+    ></div>
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script> -->
+
+    
   </body>
 </html>
