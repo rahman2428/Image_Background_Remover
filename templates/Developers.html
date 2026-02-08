@@ -6,12 +6,15 @@
     <title>Developers | TECHVIMAN AI Engine</title>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <style>
         :root {
             --bg-main: #020617;
             --card-deep: #0f172a;
             --accent-neon: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.3);
             --text-ghost: #94a3b8;
+            --glass-border: rgba(255, 255, 255, 0.08);
         }
 
         body {
@@ -20,17 +23,49 @@
             font-family: 'Plus Jakarta Sans', sans-serif;
             margin: 0;
             line-height: 1.6;
+            scroll-behavior: smooth;
         }
 
-        .container { max-width: 1200px; margin: 0 auto; padding: 100px 24px; }
+        .container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 100px 24px; 
+        }
 
-        /* Dev Hero Section */
-        .dev-hero { text-align: center; margin-bottom: 80px; }
-        .dev-hero h1 { font-size: 3.5rem; font-weight: 800; margin-bottom: 20px; letter-spacing: -2px; }
-        .dev-hero span { color: var(--accent-neon); }
-        .dev-hero p { color: var(--text-ghost); font-size: 1.2rem; max-width: 800px; margin: 0 auto; }
+        /* --- Sophisticated Hero Section --- */
+        .dev-hero { 
+            text-align: center; 
+            margin-bottom: 100px; 
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .badge-premium {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-neon);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: 1px solid var(--accent-glow);
+        }
 
-        /* Bento Grid for Tech Stack */
+        .dev-hero h1 { 
+            font-size: clamp(2.5rem, 6vw, 4rem); 
+            font-weight: 800; 
+            margin: 24px 0; 
+            letter-spacing: -2px; 
+            line-height: 1.1;
+        }
+        
+        .dev-hero span { 
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- Advanced Bento Grid --- */
         .tech-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -40,51 +75,93 @@
 
         .tech-card {
             background: var(--card-deep);
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
             padding: 40px;
-            border-radius: 28px;
-            transition: 0.4s ease;
+            border-radius: 32px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
         }
 
         .tech-card:hover {
+            transform: translateY(-10px);
             border-color: var(--accent-neon);
-            box-shadow: 0 10px 30px rgba(56, 189, 248, 0.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px var(--accent-glow);
         }
 
-        .tech-card i { font-size: 2.5rem; color: var(--accent-neon); margin-bottom: 20px; }
+        .tech-card i { 
+            font-size: 2.5rem; 
+            color: var(--accent-neon); 
+            margin-bottom: 24px; 
+        }
 
-        /* Code Sample Section */
+        /* --- Professional Code Console --- */
         .code-preview {
             background: #000;
-            padding: 40px;
-            border-radius: 32px;
-            border: 1px solid var(--accent-neon);
-            position: relative;
+            padding: 0;
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
         }
 
         .code-header {
+            background: #111827;
             display: flex;
             justify-content: space-between;
-            margin-bottom: 20px;
-            border-bottom: 1px solid #1e293b;
-            padding-bottom: 15px;
+            align-items: center;
+            padding: 15px 25px;
+            border-bottom: 1px solid var(--glass-border);
         }
 
-        pre { font-family: 'Fira Code', monospace; color: #d1d5db; margin: 0; overflow-x: auto; }
+        .dot-group { display: flex; gap: 8px; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .dot.red { background: #ff5f56; }
+        .dot.yellow { background: #ffbd2e; }
+        .dot.green { background: #27c93f; }
 
+        pre { 
+            font-family: 'Fira Code', monospace; 
+            color: #d1d5db; 
+            margin: 0; 
+            padding: 30px;
+            overflow-x: auto; 
+            font-size: 0.95rem;
+        }
+
+        .keyword { color: #c678dd; } /* Python keywords */
+        .func { color: #61afef; }    /* Functions */
+        .str { color: #98c379; }     /* Strings */
+        .comment { color: #5c6370; font-style: italic; }
+
+        /* --- Call to Action --- */
         .btn-docs {
             background: var(--accent-neon);
             color: #000;
-            padding: 15px 40px;
+            padding: 16px 42px;
             border-radius: 100px;
             font-weight: 800;
             text-decoration: none;
             display: inline-block;
             margin-top: 40px;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-docs:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px var(--accent-glow);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         @media (max-width: 900px) {
             .tech-grid { grid-template-columns: 1fr; }
+            .dev-hero h1 { font-size: 2.5rem; }
         }
     </style>
 </head>
@@ -92,59 +169,66 @@
 
     <div class="container">
         <header class="dev-hero">
-            <div style="text-transform: uppercase; letter-spacing: 3px; font-size: 0.8rem; color: var(--accent-neon); font-weight: 800; margin-bottom: 10px;">Engineering Excellence</div>
+            <span class="badge-premium">Engineering Excellence</span>
             <h1>Built by Developers, <br>For <span>Innovators</span></h1>
-            <p>Integrate TECHVIMAN's high-speed neural processing into your stack with just a few lines of code.</p>
+            <p style="color: var(--text-ghost); font-size: 1.1rem; max-width: 700px; margin: 0 auto;">
+                Integrate TECHVIMAN's high-speed neural engine into your production stack with surgical precision.
+            </p>
         </header>
 
         <div class="tech-grid">
-            <div class="tech-card">
+            <article class="tech-card">
                 <i class="fas fa-microchip"></i>
-                <h3>Model Architecture</h3>
-                <p style="color: var(--text-ghost);">Our AI engine is optimized for surgical precision, using a custom neural network that excels in edge-refinement for HD images.</p>
-            </div>
-            <div class="tech-card">
+                <h3>Neural Architecture</h3>
+                <p style="color: var(--text-ghost);">Proprietary custom neural networks optimized for high-fidelity edge segmentation and artifact reduction.</p>
+            </article>
+
+            <article class="tech-card">
                 <i class="fas fa-layer-group"></i>
-                <h3>Scalable Infrastructure</h3>
-                <p style="color: var(--text-ghost);">Built to handle high-concurrency. Whether it's 1 or 10,000 images, our cloud-native stack scales instantly.</p>
-            </div>
-            <div class="tech-card">
+                <h3>Elastic Infrastructure</h3>
+                <p style="color: var(--text-ghost);">Built on a high-concurrency cloud architecture that scales elastically to handle enterprise-level workloads.</p>
+            </article>
+
+            <article class="tech-card">
                 <i class="fas fa-shield-halved"></i>
                 <h3>Zero-Trust Security</h3>
-                <p style="color: var(--text-ghost);">We prioritize data integrity. Images are purged from RAM immediately after processing to ensure 100% user privacy.</p>
-            </div>
+                <p style="color: var(--text-ghost);">Data integrity is paramount. Volatile memory processing ensures user assets are purged instantly post-execution.</p>
+            </article>
         </div>
 
         <section class="code-preview">
             <div class="code-header">
-                <span style="color: var(--accent-neon); font-weight: 600;">quick_start.py</span>
-                <span style="color: var(--text-ghost);">v1.0.4</span>
+                <div class="dot-group">
+                    <div class="dot red"></div>
+                    <div class="dot yellow"></div>
+                    <div class="dot green"></div>
+                </div>
+                <span style="color: var(--text-ghost); font-size: 0.8rem; font-weight: 600;">quick_start.py</span>
             </div>
             <pre>
-# TECHVIMAN AI Integration Example
-import techviman_ai as tv
+<span class="comment"># TECHVIMAN AI Integration Example</span>
+<span class="keyword">import</span> techviman_ai <span class="keyword">as</span> tv
 
-# Initialize the surgical engine
-engine = tv.SurgicalRemover(api_key="your_api_preview_key")
+<span class="comment"># Initialize the surgical processing engine</span>
+engine = tv.<span class="func">SurgicalRemover</span>(api_key=<span class="str">"your_api_preview_key"</span>)
 
-# Process image with Ultra HD output
-result = engine.remove_background(
-    input_path="portrait.jpg",
-    quality="hd",
-    secure_purge=True # Auto-delete from cache
+<span class="comment"># Execute background removal with Ultra HD output</span>
+result = engine.<span class="func">remove_background</span>(
+    input_path=<span class="str">"portrait.jpg"</span>,
+    quality=<span class="str">"hd"</span>,
+    secure_purge=<span class="keyword">True</span> <span class="comment"># Auto-delete from server cache</span>
 )
 
-result.save("transparent_output.png")</pre>
+result.<span class="func">save</span>(<span class="str">"transparent_output.png"</span>)</pre>
         </section>
 
         <div style="text-align: center; margin-top: 60px;">
-            <a href="{{ url_for('api_docs') }}" class="btn-docs">EXPLORE API DOCS</a>
-            <p style="margin-top: 20px; color: var(--text-ghost);">Join our developer community on <a href="#" style="color: #fff;">GitHub</a></p>
+            <a href="{{ url_for('api_docs') }}" class="btn-docs">Explore API Docs</a>
+            <p style="margin-top: 24px; color: var(--text-ghost);">
+                Collaborate with us on <a href="#" style="color: #fff; text-decoration: none; border-bottom: 1px solid var(--accent-neon);">GitHub</a>
+            </p>
         </div>
     </div>
 
 </body>
 </html>
-
-
-  

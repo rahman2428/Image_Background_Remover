@@ -1,145 +1,268 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>For Photographers | TECHVIMAN AI Precision</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <style>
-        :root {
-            --bg-deep: #020617;
-            --accent-cyan: #38bdf8;
-            --glass: rgba(15, 23, 42, 0.8);
-            --border: rgba(255, 255, 255, 0.1);
-        }
+      :root {
+        --bg-deep: #020617;
+        --accent-cyan: #38bdf8;
+        --glass: rgba(15, 23, 42, 0.8);
+        --border: rgba(255, 255, 255, 0.1);
+        --card-glow: rgba(56, 189, 248, 0.15);
+      }
 
-        body {
-            background-color: var(--bg-deep);
-            color: #ffffff;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            margin: 0;
-            line-height: 1.6;
-        }
+      body {
+        background-color: var(--bg-deep);
+        color: #ffffff;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        margin: 0;
+        line-height: 1.6;
+      }
 
-        .container { max-width: 1200px; margin: 0 auto; padding: 100px 24px; }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 100px 24px;
+      }
 
-        .header-area { text-align: center; margin-bottom: 80px; }
-        .header-area h1 { font-size: 3rem; font-weight: 800; margin-bottom: 20px; }
-        .header-area span { color: var(--accent-cyan); }
+      .header-area {
+        text-align: center;
+        margin-bottom: 80px;
+      }
+      .header-area h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        letter-spacing: -2px;
+      }
+      .header-area span { color: var(--accent-cyan); }
 
-        /* Comparison Slider Container */
-        .compare-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
-            gap: 40px;
-            margin-top: 60px;
-        }
+      /* Advanced Comparison Grid */
+      .compare-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+        gap: 40px;
+        margin-top: 60px;
+      }
 
-        .compare-card {
-            background: var(--glass);
-            border-radius: 30px;
-            padding: 30px;
-            border: 1px solid var(--border);
-            text-align: center;
-        }
+      .compare-card {
+        background: var(--glass);
+        border-radius: 32px;
+        padding: 40px;
+        border: 1px solid var(--border);
+        text-align: center;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
 
-        .image-box {
-            position: relative;
-            width: 100%;
-            height: 350px;
-            background: #1e293b;
-            border-radius: 20px;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 20px;
-        }
+      .compare-card:hover {
+        transform: translateY(-10px);
+        border-color: var(--accent-cyan);
+        box-shadow: 0 20px 40px var(--card-glow);
+      }
 
-        .badge-type {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            padding: 5px 15px;
-            border-radius: 100px;
-            font-size: 0.8rem;
-            font-weight: 800;
-        }
+      /* Advanced Zoom Container */
+      .image-box {
+        position: relative;
+        width: 100%;
+        height: 380px;
+        background: #111827;
+        border-radius: 24px;
+        overflow: hidden; /* Important for zoom */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 25px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
 
-        .others-badge { background: #ef4444; color: white; }
-        .techviman-badge { background: var(--accent-cyan); color: #000; }
+      /* Zoom Logic */
+      .image-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s cubic-bezier(0.33, 1, 0.68, 1);
+        cursor: zoom-in;
+      }
 
-        .image-box img { width: 100%; height: 100%; object-fit: cover; }
+      .image-box:hover img {
+        transform: scale(1.15); /* Zoom in effect */
+      }
 
-        /* Feature List */
-        .photo-features {
-            display: flex;
-            justify-content: space-around;
-            margin-top: 80px;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-        .feature-item { text-align: center; max-width: 250px; }
-        .feature-item i { font-size: 2.5rem; color: var(--accent-cyan); margin-bottom: 15px; }
+      /* Hover Overlay */
+      .image-box::after {
+        content: "Hover to Inspect Quality";
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(4px);
+        padding: 6px 15px;
+        border-radius: 50px;
+        font-size: 0.75rem;
+        opacity: 0.8;
+        pointer-events: none;
+        transition: 0.3s;
+      }
 
-        @media (max-width: 768px) { .compare-grid { grid-template-columns: 1fr; } }
+      .image-box:hover::after { opacity: 0; }
+
+      .badge-type {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        padding: 8px 20px;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 800;
+        z-index: 2;
+        backdrop-filter: blur(8px);
+      }
+
+      .others-badge { background: rgba(239, 68, 68, 0.9); color: white; }
+      .techviman-badge { background: rgba(56, 189, 248, 0.9); color: #000; }
+
+      .photo-features {
+        display: flex;
+        justify-content: space-around;
+        margin-top: 100px;
+        flex-wrap: wrap;
+        gap: 30px;
+      }
+
+      .feature-item {
+        text-align: center;
+        max-width: 280px;
+        background: rgba(255, 255, 255, 0.03);
+        padding: 30px;
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .feature-item i {
+        font-size: 2.5rem;
+        color: var(--accent-cyan);
+        margin-bottom: 20px;
+      }
+
+      @media (max-width: 768px) {
+        .header-area h1 { font-size: 2.5rem; }
+        .compare-grid { grid-template-columns: 1fr; }
+      }
     </style>
-</head>
-<body>
-
+  </head>
+  <body>
     <div class="container">
-        <header class="header-area">
-            <h1>Engineered for <span>Professional Photographers</span></h1>
-            <p style="color: #94a3b8; max-width: 700px; margin: 0 auto;">
-                Don't compromise on your pixels. Compare the surgical precision of TECHVIMAN AI against generic tools.
-            </p>
-        </header>
+      <header class="header-area">
+        <h1>Surgical Precision for <span>Photographers</span></h1>
+        <p style="color: #94a3b8; max-width: 700px; margin: 0 auto">
+          Compare every single pixel. Our AI preserves detail that generic tools simply delete.
+        </p>
+      </header>
 
-        <div class="compare-grid">
-            <div class="compare-card">
-                <div class="image-box">
-                    <span class="badge-type others-badge">Generic AI Tool</span>
-                    <i class="fas fa-image" style="font-size: 5rem; opacity: 0.2;"></i>
-                    </div>
-                <h3>Jagged & Blurry Edges</h3>
-                <p style="color: #94a3b8;">Lost detail in hair, fur, and complex backgrounds. Compressed resolution.</p>
-            </div>
-
-            <div class="compare-card" style="border-color: var(--accent-cyan);">
-                <div class="image-box">
-                    <span class="badge-type techviman-badge">TECHVIMAN AI</span>
-                    <i class="fas fa-magic" style="font-size: 5rem; color: var(--accent-cyan); opacity: 0.3;"></i>
-                    </div>
-                <h3>Surgical Pixel Accuracy</h3>
-                <p style="color: #94a3b8;">99.9% precise segmentation with Ultra HD export for high-end printing.</p>
-            </div>
+      <div class="compare-grid">
+        <div class="compare-card">
+          <div class="image-box">
+            <span class="badge-type others-badge">Generic AI</span>
+            <img src="{{ url_for('static', path='images/generic.png') }}" alt="Generic" />
+          </div>
+          <h3>Jagged & Blurry Edges</h3>
+          <p style="color: #94a3b8">Lost detail in complex areas. High compression.</p>
         </div>
 
-        <section class="photo-features">
-            <div class="feature-item">
-                <i class="fas fa-expand-arrows-alt"></i>
-                <h3>Full Resolution</h3>
-                <p style="color: #94a3b8;">No 500px limits. Download original HD resolution for every single photo.</p>
-            </div>
-            <div class="feature-item">
-                <i class="fas fa-camera-retro"></i>
-                <h3>RAW Support</h3>
-                <p style="color: #94a3b8;">Optimized to handle high-fidelity images directly from professional DSLR/Mirrorless cameras.</p>
-            </div>
-            <div class="feature-item">
-                <i class="fas fa-shield-alt"></i>
-                <h3>Zero Storage</h3>
-                <p style="color: #94a3b8;">Your creative assets are purged instantly after processing, ensuring 100% privacy.</p>
-            </div>
-        </section>
-
-        <div style="text-align: center; margin-top: 80px; padding: 50px; background: rgba(56, 189, 248, 0.05); border-radius: 30px;">
-            <h2>The B-Tech Standard of Excellence</h2>
-            <p style="color: #94a3b8;">Built on a high-concurrency cloud stack to deliver professional results in seconds.</p>
-            <a href="/" style="background: #fff; color: #000; padding: 15px 40px; border-radius: 50px; text-decoration: none; font-weight: 800; display: inline-block; margin-top: 20px;">TEST THE QUALITY NOW</a>
+        <div class="compare-card">
+          <div class="image-box">
+            <span class="badge-type techviman-badge">TECHVIMAN AI</span>
+            <img src="{{ url_for('static', path='images/ai-bg-remover.png') }}" alt="TECHVIMAN" />
+          </div>
+          <h3>Surgical Pixel Accuracy</h3>
+          <p style="color: #94a3b8">99.9% precise segmentation with Ultra HD export.</p>
         </div>
+      </div>
+
+
+
+
+
+
+
+       <div class="compare-grid">
+        <div class="compare-card">
+          <div class="image-box">
+            <span class="badge-type others-badge">Generic AI</span>
+            <img src="{{ url_for('static', path='images/generic2.png') }}" alt="Generic" />
+          </div>
+          <h3>Jagged & Blurry Edges</h3>
+          <p style="color: #94a3b8">Lost detail in complex areas. High compression.</p>
+        </div>
+
+        <div class="compare-card">
+          <div class="image-box">
+            <span class="badge-type techviman-badge">TECHVIMAN AI</span>
+            <img src="{{ url_for('static', path='images/mybg2.png') }}" alt="TECHVIMAN" />
+          </div>
+          <h3>Surgical Pixel Accuracy</h3>
+          <p style="color: #94a3b8">99.9% precise segmentation with Ultra HD export.</p>
+        </div>
+      </div>
+
+
+
+
+
+
+
+       <div class="compare-grid">
+        <div class="compare-card">
+          <div class="image-box">
+            <span class="badge-type others-badge">Generic AI</span>
+            <img src="{{ url_for('static', path='images/generic3.png') }}" alt="Generic" />
+          </div>
+          <h3>Jagged & Blurry Edges</h3>
+          <p style="color: #94a3b8">Lost detail in complex areas. High compression.</p>
+        </div>
+
+        <div class="compare-card">
+          <div class="image-box">
+            <span class="badge-type techviman-badge">TECHVIMAN AI</span>
+            <img src="{{ url_for('static', path='images/mybg3.png') }}" alt="TECHVIMAN" />
+          </div>
+          <h3>Surgical Pixel Accuracy</h3>
+          <p style="color: #94a3b8">99.9% precise segmentation with Ultra HD export.</p>
+        </div>
+      </div>
+
+
+
+
+
+
+      <section class="photo-features">
+        <div class="feature-item">
+          <i class="fas fa-expand-arrows-alt"></i>
+          <h3>Full Resolution</h3>
+          <p style="color: #94a3b8">Professional 4K downloads for large-scale printing.</p>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-microchip"></i>
+          <h3>Neural Engine</h3>
+          <p style="color: #94a3b8">Deep learning optimized for professional DSLRs.</p>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-shield-alt"></i>
+          <h3>Private Lab</h3>
+          <p style="color: #94a3b8">Assets are purged instantly post-processing.</p>
+        </div>
+      </section>
+
+      <div style="text-align: center; margin-top: 80px; padding: 60px; background: linear-gradient(145deg, rgba(56, 189, 248, 0.1), transparent); border-radius: 40px; border: 1px solid rgba(56, 189, 248, 0.2);">
+        <h2>The B-Tech Standard of Excellence</h2>
+        <p style="color: #94a3b8">Engineered for creators who refuse to compromise.</p>
+        <a href="/" style="background: #38bdf8; color: #000; padding: 18px 50px; border-radius: 50px; text-decoration: none; font-weight: 800; display: inline-block; margin-top: 25px; box-shadow: 0 10px 20px rgba(56, 189, 248, 0.3);">LAUNCH HD REMOVER</a>
+      </div>
     </div>
-
-</body>
+  </body>
 </html>

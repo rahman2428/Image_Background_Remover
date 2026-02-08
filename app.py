@@ -84,6 +84,12 @@ async def cookies(request: Request):
     return templates.TemplateResponse("Cookies.html", {"request": request})
 
 
+ 
+    
+
+
+
+
 
 
 # ---------------- BACKEND PROCESSING ----------------
@@ -111,3 +117,54 @@ async def remove_bg(
 
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=8000)
+
+
+
+ # RECAPTCHA_SECRET_KEY = "6LcqC2MsAAAAAJNmFNgOHlGFyxxpn1laQt37SEw1"  # इसे अपने Google reCAPTCHA Secret Key से बदलें
+
+# @app.post("/remove-bg")
+# async def remove_bg(
+#     request: Request, # Request ऑब्जेक्ट यहाँ ज़रूरी है
+#     file: UploadFile = File(...), 
+#     model_type: str = Form("birefnet-general")
+# ):
+#     # 1. HTML फ़ॉर्म से reCAPTCHA टोकन प्राप्त करें
+#     form_data = await request.form()
+#     recaptcha_response = form_data.get("g-recaptcha-response")
+
+#     if not recaptcha_response:
+#         return JSONResponse(status_code=400, content={"detail": "Please complete the CAPTCHA."})
+
+#     # 2. Google API के साथ टोकन को Verify करें
+#     verify_url = "https://www.google.com/recaptcha/api/siteverify"
+#     payload = {
+#         "secret": RECAPTCHA_SECRET_KEY,
+#         "response": recaptcha_response
+#     }
+    
+#     response = requests.post(verify_url, data=payload)
+#     result = response.json()
+
+#     # 3. अगर वेरिफिकेशन फेल हो जाए
+#     if not result.get("success"):
+#         return JSONResponse(status_code=400, content={"detail": "Human verification failed. Try again."})
+
+#     # 4. अगर वेरिफिकेशन सफल हो, तो इमेज प्रोसेसिंग शुरू करें
+#     image_bytes = await file.read()
+#     session = sessions.get(model_type, sessions["birefnet-general"])
+
+#     try:
+#         output_bytes = await run_in_threadpool(
+#             remove,
+#             image_bytes,
+#             session=session,
+#             alpha_matting=False 
+#         )
+#         return Response(content=output_bytes, media_type="image/png")
+        
+#     except Exception as e:
+#         print(f"Error: {e}") 
+#         return JSONResponse(status_code=500, content={"detail": str(e)})
+
+# if __name__ == "__main__":
+#     uvicorn.run(app, host="0.0.0.0", port=8000)
