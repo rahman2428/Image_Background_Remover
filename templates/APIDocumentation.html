@@ -84,7 +84,7 @@
 <body>
 
     <nav class="sidebar">
-        <h2>TECHVIMAN API</h2>
+        <h2> My BG API</h2>
         <a href="#introduction" class="nav-link active">Introduction</a>
         <a href="#authentication" class="nav-link">Authentication</a>
         <a href="#remove-bg" class="nav-link">Remove Background</a>
@@ -94,19 +94,19 @@
     <main class="main-content">
         <section id="introduction">
             <h1>API Documentation</h1>
-            <p>Welcome to the <span style="color:var(--accent)">TECHVIMAN </span>AI background removal API. Our RESTful API allows you to integrate high-precision, HD image processing into your own applications with surgical accuracy.</p>
+            <p>Welcome to the <span style="color:var(--accent)">FreonAI </span>AI background removal API. Our RESTful API allows you to integrate high-precision, HD image processing into your own applications with surgical accuracy.</p>
         </section>
 
         <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.05); margin: 60px 0;">
 
         <section id="authentication">
             <h2>Authentication</h2>
-            <p>Currently, the TECHVIMAN API is in a <span class="endpoint-badge" style="background: #f59e0b;">Public Preview</span>. During this phase, you can test the endpoint without an API key for up to 50 requests per day.</p>
+            <p>Currently, the My BG API is in a <span class="endpoint-badge" style="background: #f59e0b;">Public Preview</span>. During this phase, you can test the endpoint without an API key for up to 50 requests per day.</p>
         </section>
 
         <section id="remove-bg" style="margin-top: 80px;">
             <h2>Remove Background</h2>
-            <p><span class="endpoint-badge">POST</span> <code>https://api.techviman.com/v1/remove-bg</code></p>
+            <p><span class="endpoint-badge">POST</span> <code>https://api.freonai.com/v1/remove-bg</code></p>
             
             <h3>Parameters</h3>
             <table class="parameter-table">
@@ -121,7 +121,7 @@
                     <tr>
                         <td><code>image_file</code></td>
                         <td>File</td>
-                        <td>The image you want to process (JPG/PNG). Max 10MB.</td>
+                        <td>The image you want to process (JPG/PNG). Max 50MB.</td>
                     </tr>
                     <tr>
                         <td><code>output_format</code></td>
@@ -136,7 +136,7 @@
                 <pre>
 import requests
 
-url = "https://api.techviman.com/v1/remove-bg"
+url = "https://api.freonai.com/v1/remove-bg"
 files = {'image_file': open('photo.jpg', 'rb')}
 response = requests.post(url, files=files)
 
@@ -151,7 +151,7 @@ with open('result.png', 'wb') as out:
         </section>
 
         <footer style="margin-top: 100px; color: #64748b; font-size: 0.9rem; text-align: center;">
-            &copy; 2026 TECHVIMAN Engineering Lab. Built for Developers.
+            &copy; 2026 FreonAI Engineering Lab. Built for Developers.
         </footer>
     </main>
 
