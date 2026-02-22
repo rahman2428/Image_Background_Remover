@@ -1,3 +1,5 @@
+import os
+import uuid
 from fastapi import FastAPI, UploadFile, File, Form, Response, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.concurrency import run_in_threadpool
@@ -9,7 +11,6 @@ import uvicorn
 app = FastAPI()
 
 # --- 1. MOUNT STATIC FILES ---
-# यह आपकी CSS, Images और JS फाइलों को लोड करने के लिए जरूरी है
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
 # --- 2. LOAD MODELS ---
@@ -21,8 +22,15 @@ sessions = {
 
 templates = Jinja2Templates(directory="templates")
 
-# ---------------- FRONTEND ROUTES ----------------
+# --- 3. SMART DATA ENGINE SETUP (Feedback Folder) ---
+DATASET_DIR = "training_dataset"
+ORIGINAL_DIR = os.path.join(DATASET_DIR, "original")
+RESULTS_DIR = os.path.join(DATASET_DIR, "results")
 
+os.makedirs(ORIGINAL_DIR, exist_ok=True)
+os.makedirs(RESULTS_DIR, exist_ok=True)
+
+# ---------------- FRONTEND ROUTES ----------------
 @app.get("/", response_class=HTMLResponse)
 async def home(request: Request):
     return templates.TemplateResponse("index.html", {"request": request})
@@ -78,22 +86,12 @@ async def how_to_use(request: Request):
 @app.get("/photographers", response_class=HTMLResponse)
 async def photographers(request: Request):
     return templates.TemplateResponse("Photographers.html", {"request": request})
-
+                                                        
 @app.get("/cookies", response_class=HTMLResponse)
 async def cookies(request: Request):
     return templates.TemplateResponse("Cookies.html", {"request": request})
 
-
- 
-    
-
-
-
-
-
-
-# ---------------- BACKEND PROCESSING ----------------
-
+# ---------------- API: REMOVE BACKGROUND ----------------
 @app.post("/remove-bg")
 async def remove_bg(
     file: UploadFile = File(...), 
@@ -103,6 +101,7 @@ async def remove_bg(
     session = sessions.get(model_type, sessions["birefnet-general"])
 
     try:
+        # यह सिर्फ बैकग्राउंड हटाएगा, ऑटो-सेव नहीं करेगा (Super Fast)
         output_bytes = await run_in_threadpool(
             remove,
             image_bytes,
@@ -115,56 +114,37 @@ async def remove_bg(
         print(f"Error: {e}") 
         return JSONResponse(status_code=500, content={"detail": str(e)})
 
+# ---------------- API: SMART FEEDBACK PIPELINE ----------------
+@app.post("/report-bad-result")
+async def report_bad_result(
+    original: UploadFile = File(...),
+    result: UploadFile = File(...)
+):
+    """
+    जब यूजर 'Report Bad Result' बटन दबाएगा, 
+    सिर्फ तब यह राउट इमेजेज को सेव करेगा।
+    """
+    try:
+        unique_id = str(uuid.uuid4())
+        
+        # ओरिजिनल फोटो सेव करें
+        original_bytes = await original.read()
+        with open(os.path.join(ORIGINAL_DIR, f"{unique_id}_original.jpg"), "wb") as f:
+            f.write(original_bytes)
+            
+        # खराब रिजल्ट सेव करें (ताकि पता चले AI ने क्या गलती की)
+        result_bytes = await result.read()
+        with open(os.path.join(RESULTS_DIR, f"{unique_id}_bad_result.png"), "wb") as f:
+            f.write(result_bytes)
+            
+        return {"status": "success", "message": "Feedback saved for AI training."}
+    except Exception as e:
+        print(f"Feedback Error: {e}")
+        return JSONResponse(status_code=500, content={"detail": "Failed to save feedback."})
+
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=8000)
 
 
 
- # RECAPTCHA_SECRET_KEY = "6LcqC2MsAAAAAJNmFNgOHlGFyxxpn1laQt37SEw1"  # इसे अपने Google reCAPTCHA Secret Key से बदलें
-
-# @app.post("/remove-bg")
-# async def remove_bg(
-#     request: Request, # Request ऑब्जेक्ट यहाँ ज़रूरी है
-#     file: UploadFile = File(...), 
-#     model_type: str = Form("birefnet-general")
-# ):
-#     # 1. HTML फ़ॉर्म से reCAPTCHA टोकन प्राप्त करें
-#     form_data = await request.form()
-#     recaptcha_response = form_data.get("g-recaptcha-response")
-
-#     if not recaptcha_response:
-#         return JSONResponse(status_code=400, content={"detail": "Please complete the CAPTCHA."})
-
-#     # 2. Google API के साथ टोकन को Verify करें
-#     verify_url = "https://www.google.com/recaptcha/api/siteverify"
-#     payload = {
-#         "secret": RECAPTCHA_SECRET_KEY,
-#         "response": recaptcha_response
-#     }
     
-#     response = requests.post(verify_url, data=payload)
-#     result = response.json()
-
-#     # 3. अगर वेरिफिकेशन फेल हो जाए
-#     if not result.get("success"):
-#         return JSONResponse(status_code=400, content={"detail": "Human verification failed. Try again."})
-
-#     # 4. अगर वेरिफिकेशन सफल हो, तो इमेज प्रोसेसिंग शुरू करें
-#     image_bytes = await file.read()
-#     session = sessions.get(model_type, sessions["birefnet-general"])
-
-#     try:
-#         output_bytes = await run_in_threadpool(
-#             remove,
-#             image_bytes,
-#             session=session,
-#             alpha_matting=False 
-#         )
-#         return Response(content=output_bytes, media_type="image/png")
-        
-#     except Exception as e:
-#         print(f"Error: {e}") 
-#         return JSONResponse(status_code=500, content={"detail": str(e)})
-
-# if __name__ == "__main__":
-#     uvicorn.run(app, host="0.0.0.0", port=8000)

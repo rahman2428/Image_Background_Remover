@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TECHVIMAN Background Remover</title>
+    <title>FreonAI Background Remover</title>
     <link
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
       rel="stylesheet"
@@ -365,7 +365,7 @@
 
       .model-select-label {
         font-size: 11px;
-        color: var(--primary); /* आपकी थीम का प्राइमरी कलर */
+        color: var(--primary);
         text-transform: uppercase;
         letter-spacing: 1.2px;
         margin-bottom: 10px;
@@ -385,7 +385,7 @@
         width: 100%;
         padding: 16px 20px;
         border-radius: 16px;
-        background: rgba(30, 41, 59, 0.7); /* Deep glass background */
+        background: rgba(30, 41, 59, 0.7); 
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
         border: 1px solid rgba(255, 255, 255, 0.1);
@@ -397,7 +397,6 @@
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         appearance: none;
         -webkit-appearance: none;
-        /* Custom Modern Arrow SVG */
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236366f1'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
         background-repeat: no-repeat;
         background-position: right 20px center;
@@ -420,21 +419,15 @@
       }
 
       .model-select option {
-        background: #0f172a; /* Darkest theme color */
+        background: #0f172a; 
         color: #f1f5f9;
         padding: 15px;
         font-size: 14px;
       }
 
       @keyframes fadeIn {
-        from {
-          opacity: 0;
-          transform: translateY(10px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
       }
 
       .btn {
@@ -570,15 +563,26 @@
         cursor: pointer;
       }
 
+      /* --- NEW FEEDBACK BUTTON STYLE --- */
+      .feedback-btn { 
+          border-color: rgba(248, 113, 113, 0.3); 
+          color: #fca5a5; 
+      }
+      .feedback-btn:hover { 
+          background: rgba(248, 113, 113, 0.1); 
+          border-color: #f87171; 
+          color: #fef2f2; 
+      }
+
       /* --- ENHANCED PROFESSIONAL FOOTER --- */
       .saas-footer {
         width: 100%;
-        background: rgba(15, 23, 42, 0.8); /* Slightly darker for contrast */
+        background: rgba(15, 23, 42, 0.8); 
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
         border-top: 1px solid rgba(255, 255, 255, 0.08);
         padding: 80px 5% 40px;
-        margin-top: 100px; /* Space from the main card */
+        margin-top: 100px; 
         color: #94a3b8;
       }
 
@@ -692,91 +696,24 @@
         }
       }
 
-      .rating-box {
-        background: rgba(255, 255, 255, 0.03);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        padding: 12px 24px;
-        border-radius: 50px;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 15px;
-        font-size: 14px;
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-      }
-      .rating-title {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        font-weight: 600;
-        color: #fff;
-      }
-      .footer-links {
-        max-width: 1100px;
-        margin: 0 auto;
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-        gap: 40px;
-        margin-bottom: 60px;
-        text-align: left;
-      }
-      @media (max-width: 600px) {
-        .footer-links {
-          text-align: center;
-        }
-      }
-      .footer-col h4 {
-        color: #fff;
-        font-size: 15px;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        margin-bottom: 20px;
-        font-weight: 700;
-      }
-      .footer-col a {
-        display: block;
-        color: #94a3b8;
-        text-decoration: none;
-        margin-bottom: 12px;
-        font-size: 14px;
-        transition: all 0.2s;
-      }
-      .footer-col a:hover {
-        color: var(--primary);
-        transform: translateX(2px);
-      }
-      .footer-bottom {
-        text-align: center;
-        padding-top: 30px;
-        border-top: 1px solid rgba(255, 255, 255, 0.05);
-        font-size: 13px;
-        color: #64748b;
-      }
-      .footer-bottom strong {
-        color: #94a3b8;
-        font-weight: 600;
-      }
     </style>
   </head>
   <body>
     <div id="toast-container" class="toast-container"></div>
-
-    <!-- --- NAVBAR   -->
 
     <div class="overlay" id="navOverlay"></div>
 
     <nav class="navbar">
       <a href="#" class="nav-logo">
         <i class="fas fa-wand-magic-sparkles"></i>
-        <span>BG Remover & Editor</span>
+        <span> BG Remover & Editor</span>
       </a>
 
       <div class="nav-menu">
         <a href="#" class="nav-link">Home</a>
         <a href="#" class="nav-link">AI Tools</a>
-        <!-- <a href="#" class="nav-link">About developer</a> -->
         <a href="{{ url_for('how_to_use') }}" class="nav-link">How to use</a>
-        <button href="#" class="nav-cta">TECHVIMAN</button>
+        <button href="#" class="nav-cta">FreonAI</button>
       </div>
 
       <div class="mobile-toggle" id="menuOpen">
@@ -799,7 +736,6 @@
       </div>
       <a href="#" class="nav-link" style="font-size: 18px">Home</a>
       <a href="#" class="nav-link" style="font-size: 18px">AI Tools</a>
-      <!-- <a href="#" class="nav-link" style="font-size: 18px;">About developer</a> -->
       <a
         href="{{ url_for('how_to_use') }}"
         class="nav-link"
@@ -808,36 +744,17 @@
       >
 
       <button href="#" class="nav-cta" style="margin-top: 20px">
-        TECHVIMAN
+        FreonAI
       </button>
     </div>
 
     <div class="card">
-      <h1>TECHVIMAN BG Remover & Editor</h1>
+      <h1>FreonAI BG Remover & Editor</h1>
       <p class="subtitle">
         Remove background & Add Custom Color/Blur/Gradient BG
       </p>
 
       <form id="uploadForm">
-
-
-
-
-
-
-        <!-- add CAPTCHA  -->
-
-        <!-- <div
-          class="g-recaptcha"
-          data-sitekey="6LcqC2MsAAAAANEHUCfzQVAYy-tJ9FfsL_P8u0kc"
-          data-theme="dark"
-        ></div> -->
-
-
-
-
-
-
 
         <label class="upload-area" id="dropZone">
           <i
@@ -881,9 +798,13 @@
         </div>
 
         <div class="controls-container" id="controlsContainer">
+          
           <div class="action-row">
             <button type="button" class="secondary-btn" id="toggleBtn">
               Show Original
+            </button>
+            <button type="button" class="secondary-btn feedback-btn" id="feedbackBtn">
+              <i class="fas fa-thumbs-down"></i> Report Bad Result
             </button>
           </div>
 
@@ -1075,7 +996,7 @@
               class="fas fa-wand-magic-sparkles"
               style="color: var(--primary)"
             ></i>
-            TECHVIMAN
+            FreonAI
           </h2>
           <p>
             World-class AI background removal and photo editing tools for
@@ -1083,7 +1004,7 @@
           </p>
           <div class="social-links">
             <a
-              href="https://youtube.com/@techviman_official?si=wC-KZ8dfK9tnfnsp"
+              href="#"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -1091,14 +1012,14 @@
             </a>
 
             <a
-              href="https://www.instagram.com/techviman_official?igsh=Z3BzcW1iaHc3N3U0"
+              href=" #"
               target="_blank"
               rel="noopener noreferrer"
               ><i class="fab fa-instagram"></i
             ></a>
             <a href="#"><i class="fab fa-linkedin-in"></i></a>
             <a
-              href="https://www.facebook.com/share/1AVmcbBhnq/"
+              href=" #"
               target="_blank"
               rel="noopener noreferrer"
               ><i class="fab fa-facebook-f"></i
@@ -1144,7 +1065,7 @@
       <div class="footer-bottom">
         <div>
           © 2026 <strong>AI BG Remover</strong> · Powered by
-          <strong>TECHVIMAN</strong>
+          <strong>FreonAI</strong>
         </div>
         <div style="display: flex; gap: 20px">
           <a href="{{ url_for('privacy') }}" class="nav-link">Privacy</a>
@@ -1167,15 +1088,18 @@
       const toggleBtn = document.getElementById("toggleBtn");
       const blurRange = document.getElementById("blurRange");
       const customColorPicker = document.getElementById("customColorPicker");
-
-      // NEW: Dropdown element
       const modelSelectionDiv = document.getElementById("modelSelectionDiv");
+      const feedbackBtn = document.getElementById("feedbackBtn"); // NEW FEEDBACK BTN
 
       let originalUrl = "";
       let processedUrl = "";
       let customBgUrl = "";
       let isShowingOriginal = false;
       let currentBg = { type: "color", value: "transparent", blur: 0 };
+      
+      // VARIABLES TO STORE BLOBS FOR FEEDBACK
+      let originalBlobData = null; 
+      let processedBlobData = null;
 
       // --- NAVBAR MOBILE LOGIC ---
       const menuOpen = document.getElementById("menuOpen");
@@ -1220,12 +1144,10 @@
 
         container.appendChild(toast);
 
-        // Trigger animation
         requestAnimationFrame(() => {
           toast.classList.add("show");
         });
 
-        // Remove after 3.5s
         setTimeout(() => {
           toast.classList.remove("show");
           setTimeout(() => toast.remove(), 400);
@@ -1333,19 +1255,46 @@
         }
       });
 
+      // FEEDBACK BUTTON LOGIC (SMART DATA ENGINE)
+      feedbackBtn.addEventListener("click", async () => {
+          if (!originalBlobData || !processedBlobData) return;
+          
+          feedbackBtn.disabled = true;
+          feedbackBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Reporting...';
+
+          const fd = new FormData();
+          fd.append("original", originalBlobData, "original.jpg");
+          fd.append("result", processedBlobData, "result.png");
+
+          try {
+              const res = await fetch("/report-bad-result", { method: "POST", body: fd });
+              if (res.ok) {
+                  showToast("Thanks! Your feedback helps train our AI.", "success");
+                  feedbackBtn.innerHTML = '<i class="fas fa-check"></i> Reported';
+              } else {
+                  showToast("Failed to send report.", "error");
+                  feedbackBtn.disabled = false;
+                  feedbackBtn.innerHTML = '<i class="fas fa-thumbs-down"></i> Report Bad Result';
+              }
+          } catch(e) {
+              showToast("Network Error", "error");
+              feedbackBtn.disabled = false;
+              feedbackBtn.innerHTML = '<i class="fas fa-thumbs-down"></i> Report Bad Result';
+          }
+      });
+
       const handleFile = (file) => {
         if (file) {
+          originalBlobData = file; // Save for Feedback Pipeline
           originalUrl = URL.createObjectURL(file);
           previewImage.src = originalUrl;
           previewContainer.style.display = "block";
           dropZone.style.display = "none";
           controlsContainer.style.display = "none";
 
-          // SHOW THE DROPDOWN
           modelSelectionDiv.style.display = "block";
 
-          submitBtn.innerHTML =
-            '<i class="fas fa-magic"></i> Remove Background';
+          submitBtn.innerHTML = '<i class="fas fa-magic"></i> Remove Background';
           submitBtn.type = "submit";
           submitBtn.onclick = null;
 
@@ -1353,6 +1302,10 @@
           currentBg = { type: "color", value: "transparent", blur: 0 };
           customBgUrl = "";
           blurRange.value = 0;
+          
+          // Reset Feedback Button
+          feedbackBtn.disabled = false;
+          feedbackBtn.innerHTML = '<i class="fas fa-thumbs-down"></i> Report Bad Result';
 
           showToast("Image loaded successfully!", "success");
         }
@@ -1382,7 +1335,6 @@
           const formData = new FormData();
           formData.append("file", fileInput.files[0]);
 
-          // SEND SELECTED MODEL
           const modelSelect = document.getElementById("modelSelect");
           formData.append("model_type", modelSelect.value);
 
@@ -1393,13 +1345,12 @@
             });
 
             if (response.ok) {
-              const blob = await response.blob();
-              processedUrl = URL.createObjectURL(blob);
+              processedBlobData = await response.blob(); // Save for Feedback Pipeline
+              processedUrl = URL.createObjectURL(processedBlobData);
 
               previewImage.src = processedUrl;
               controlsContainer.style.display = "flex";
 
-              // Hide dropdown after processing
               modelSelectionDiv.style.display = "none";
 
               isShowingOriginal = false;
@@ -1425,7 +1376,6 @@
                 canvas.width = fgImg.naturalWidth;
                 canvas.height = fgImg.naturalHeight;
 
-                // Draw Background
                 if (currentBg.type === "color") {
                   if (currentBg.value !== "transparent") {
                     ctx.fillStyle = currentBg.value;
@@ -1486,12 +1436,10 @@
                   ctx.filter = "none";
                 }
 
-                // Draw Foreground
                 ctx.drawImage(fgImg, 0, 0);
 
-                // Download
                 const link = document.createElement("a");
-                link.download = "TECHVIMAN_BG_edited.png";
+                link.download = "FreonAI_BG_edited.png";
                 link.href = canvas.toDataURL("image/png");
                 link.click();
 
@@ -1504,7 +1452,6 @@
                 if (errorData.detail) errorMsg = errorData.detail;
               } catch (e) {}
 
-              // REPLACED ALERT WITH TOAST
               showToast(errorMsg, "error");
             }
           } catch (error) {
@@ -1517,15 +1464,5 @@
         });
     </script>
 
-    <!-- captcha  -->
-
-    <!-- <div
-      class="g-recaptcha"
-      data-sitekey="6LcqC2MsAAAAANEHUCfzQVAYy-tJ9FfsL_P8u0kc"
-      data-sitekey ="6LcqC2MsAAAAAJNmFNgOHlGFyxxpn1laQt37SEw1"
-    ></div>
-    <script src="https://www.google.com/recaptcha/api.js" async defer></script> -->
-
-    
-  </body>
+    </body>
 </html>
