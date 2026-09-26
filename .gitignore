@@ -2,6 +2,7 @@
 build/
 dist/
 .venv/
+.venv-run/
 .direnv/
 *.egg-info/
 *.egg
