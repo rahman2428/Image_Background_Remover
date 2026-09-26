@@ -2,6 +2,7 @@
 build/
 dist/
 .venv/
+.venv-run/
 .direnv/
 *.egg-info/
 *.egg
@@ -13,6 +14,7 @@ __pycache__/
 .envrc
 .idea
 .pytest_cache
+training_dataset/
 
 # due to using tox and pytest
 .tox
