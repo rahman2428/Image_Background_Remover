@@ -11,10 +11,26 @@ __pycache__/
 *.so
 *~≈
 .env
+.env.*
+!.env.example
 .envrc
 .idea
 .pytest_cache
+<<<<<<< HEAD
 training_dataset/
+=======
+.ruff_cache
+.coverage
+coverage.xml
+htmlcov/
+*.log
+
+# Generated uploads, feedback, and image outputs
+training_dataset/original/
+training_dataset/results/
+static/output/
+output.png
+>>>>>>> branch1
 
 # due to using tox and pytest
 .tox
