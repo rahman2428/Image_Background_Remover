@@ -1,0 +1,9 @@
+.git
+.venv
+.venv-run
+__pycache__
+*.py[cod]
+.env
+.pytest_cache
+training_dataset
+static/output
